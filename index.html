@@ -62,6 +62,38 @@
     .concept strong{display:block;font-size:14px;margin:3px 0 6px}
     .concept p{margin:0;color:#647086;font-size:12.5px}
     .focus{margin-top:11px;padding:11px 14px;background:#edf8e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0;color:#3c7330;font-size:13px;font-weight:700}
+    .course-flag{display:inline-block;margin-top:13px;padding:5px 10px;border-radius:999px;background:#eaf8e4;color:#398a20;font-size:11px;font-weight:900}
+    .course-flag.preview{background:#f2f4f8;color:#7d8998}
+    .course-intro{margin-top:24px;padding:17px;border:1px solid #cae9bc;border-radius:17px;background:#f4fbf0}
+    .course-intro strong{display:block;font-size:16px}.course-intro p{margin:5px 0 0;color:#567149;font-size:12px}
+    .study-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+    .study-step{background:#fff;border:1px solid #deecd7;border-radius:10px;padding:10px 6px;text-align:center;font-size:11px;font-weight:800;color:#4c7941}
+    .study-step b{display:block;font-size:14px}
+    .video-list{display:grid;gap:10px}
+    .video-card{display:flex;align-items:flex-start;gap:11px;border:1px solid #dde8f5;background:#f7faff;padding:13px;border-radius:15px}
+    .play-icon{flex:none;display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#deebff;color:#3868b5;font-size:16px}
+    .video-info{min-width:0;flex:1}.video-info a{color:#285eae;font-weight:900;font-size:13px;text-decoration:none}.video-info a:hover{text-decoration:underline}
+    .video-info .read-link{display:inline-block;margin-top:6px;font-size:11px;color:#4a7d31}
+    .video-info p{margin:4px 0 0;color:#61758d;font-size:11.5px}.video-meta{color:#8294a8;font-size:10px;font-weight:800}
+    .video-check{flex:none;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#697c93;cursor:pointer}
+    .video-check input{accent-color:var(--green);width:17px;height:17px}
+    .lesson-chapter{border:1px solid var(--line);border-radius:16px;padding:17px;margin:10px 0;background:#fff}
+    .lesson-chapter .chapter-num{color:var(--green-dark);font-size:10px;font-weight:900;letter-spacing:1px}
+    .lesson-chapter h4{margin:3px 0 8px;font-size:16px}.lesson-chapter p{margin:0;color:#56637a;font-size:13px;line-height:1.85;white-space:pre-line}
+    .example-card{border:1px solid #e8defe;background:#faf8ff;border-radius:17px;padding:17px}
+    .example-card h4{margin:0 0 8px;font-size:15px}.example-card p{font-size:12.5px;color:#5f5870;margin:8px 0;line-height:1.7}
+    .example-card b{color:#7055be}.sample-pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #ece5fb;padding:13px;border-radius:11px;font-size:12px;color:#34405b;line-height:1.65}
+    .practice-list{margin:0;padding-left:22px;color:#526079;font-size:13px}.practice-list li{padding:5px 0;line-height:1.7}
+    .template-card{border:1px solid #dce9f0;border-radius:16px;background:#f7fbfd;padding:15px}
+    .template-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:13px}
+    .small-btn{border:1px solid #cddae8;background:#fff;border-radius:9px;padding:6px 9px;color:#536a82;font-size:11px;font-weight:900}
+    .template-card pre{white-space:pre-wrap;word-break:break-word;margin:11px 0 0;color:#43566b;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .full-quiz{display:grid;gap:12px}.quiz-item{padding:15px;background:#f8f6ff;border:1px solid #e7e0fb;border-radius:15px}
+    .quiz-item strong{display:block;font-size:13px;margin-bottom:9px}.quiz-item .choices{gap:6px}
+    .quiz-item .choice{padding:8px 10px}.quiz-result{margin:9px 0 0;color:#69579c;font-size:11.5px;font-weight:700;line-height:1.6}
+    .cloze-row{display:flex;gap:7px;align-items:center}.cloze-input{min-width:0;flex:1;border:1px solid #d9d2ef;border-radius:9px;padding:9px 11px;background:#fff;font-size:12px}
+    .cloze-check{flex:none;border:0;border-radius:9px;padding:9px 11px;background:#7863c9;color:#fff;font-size:11px;font-weight:900}
+    .interview-answer{margin:11px 0 0;padding:12px;background:#fff;border-radius:10px;color:#5a6172;font-size:12px;line-height:1.8}
     .task-list{display:grid;gap:9px}
     .task{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:16px;cursor:pointer;transition:.15s}
     .task:hover{border-color:#bbdfa9}.task.checked{background:#f3fbf0;border-color:#bde5ad}
@@ -108,7 +140,7 @@
     .toast.show{opacity:1}
     footer{text-align:center;color:#9ba5ae;font-size:11px;margin:27px 0 0}
     @media(max-width:1120px){.layout{grid-template-columns:210px minmax(0,1fr)}.side-panel{position:static;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.side-top,.ring,.progress-caption{grid-column:1}.stat-pair,.side-heading,.strength,.side-tip,.copy-btn{grid-column:2}.ring{margin:6px auto}.side-heading{margin-top:4px}}
-    @media(max-width:720px){.shell{padding:0 13px 30px}.topbar{height:64px}.brand{font-size:15px}.brand-mark{width:32px;height:32px;font-size:19px}.top-actions .pill{display:none}.hero{padding:25px 21px;min-height:190px;margin-bottom:21px;border-radius:23px}.hero-art{font-size:72px;right:1%;bottom:-8px;opacity:.45}.hero p:last-of-type{padding-right:20px;font-size:12px}.hero-badges{gap:5px;margin-top:16px}.hero-badges span{font-size:10px}.layout{display:block}.path-panel{position:static;max-height:none;margin-bottom:15px;padding:14px 11px}.path-panel .panel-title{margin-bottom:7px}.phase-label{display:none}.day-list{flex-direction:row;overflow-x:auto;padding:4px 2px 9px;scroll-snap-type:x mandatory}.day-link{min-width:88px;display:flex;flex-direction:column;gap:5px;padding:7px 3px;text-align:center;scroll-snap-align:start;font-size:10px}.day-dot{width:32px;height:32px}.lesson{padding:21px 17px;margin-bottom:15px}.time-grid{gap:5px}.time-cell{padding:10px 4px}.time-cell strong{font-size:12px}.time-cell span{font-size:10px}.concept-grid{grid-template-columns:1fr}.feedback-row{grid-template-columns:1fr}.side-panel{display:block;padding:18px}.ring{margin:13px auto}.side-heading{margin-top:18px}}
+    @media(max-width:720px){.shell{padding:0 13px 30px}.topbar{height:64px}.brand{font-size:15px}.brand-mark{width:32px;height:32px;font-size:19px}.top-actions .pill{display:none}.hero{padding:25px 21px;min-height:190px;margin-bottom:21px;border-radius:23px}.hero-art{font-size:72px;right:1%;bottom:-8px;opacity:.45}.hero p:last-of-type{padding-right:20px;font-size:12px}.hero-badges{gap:5px;margin-top:16px}.hero-badges span{font-size:10px}.layout{display:block}.path-panel{position:static;max-height:none;margin-bottom:15px;padding:14px 11px}.path-panel .panel-title{margin-bottom:7px}.phase-label{display:none}.day-list{flex-direction:row;overflow-x:auto;padding:4px 2px 9px;scroll-snap-type:x mandatory}.day-link{min-width:88px;display:flex;flex-direction:column;gap:5px;padding:7px 3px;text-align:center;scroll-snap-align:start;font-size:10px}.day-dot{width:32px;height:32px}.lesson{padding:21px 17px;margin-bottom:15px}.time-grid{gap:5px}.time-cell{padding:10px 4px}.time-cell strong{font-size:12px}.time-cell span{font-size:10px}.concept-grid{grid-template-columns:1fr}.study-steps{grid-template-columns:repeat(2,1fr)}.video-card{display:grid;grid-template-columns:35px minmax(0,1fr)}.video-info{grid-column:2}.video-check{grid-column:2;margin-left:0}.feedback-row{grid-template-columns:1fr}.side-panel{display:block;padding:18px}.ring{margin:13px auto}.side-heading{margin-top:18px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
     @media print{body{background:#fff}.shell{max-width:none;padding:0}.topbar,.hero,.path-panel,.side-panel,.lesson-nav,.copy-btn,.toast{display:none!important}.layout{display:block}.lesson{border:0;box-shadow:none;padding:0}.task,.concept,.quiz,.interview,.output{break-inside:avoid}}
   </style>
@@ -122,7 +154,7 @@
     <section class="hero" aria-label="学习计划介绍">
       <p class="eyebrow">YOUR 15-DAY QUEST</p>
       <h1>每天前进一点点，<br>向 AI 产品经理进发。</h1>
-      <p>为你的导航 Agent、海外产品和教育 AI 经历定制。用作品、投递和面试练习，把已有经验变成 20k 岗位的可信证据。</p>
+      <p>目标是 AI 产品经理岗位：用你做过的导航 Agent、海外产品和教育 AI 项目，证明可迁移的产品能力。</p>
       <div class="hero-badges"><span>⏰ 每天 5 小时</span><span>📨 每天投递 30 家</span><span>🎯 第 13–15 天冲刺面试</span></div>
       <span class="hero-art" aria-hidden="true">🚀</span>
     </section>
@@ -136,8 +168,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const DAYS = [
-      {title:"找准 20k 岗位",phase:0,subtitle:"先把经历翻译成招聘方听得懂的证据。",morning:"20 份 JD 对照表 + 能力证据模板",focus:"用导航 Agent、153 项需求交付、海外 API 选型分别证明技术理解、交付和商业判断。",concepts:[["岗位匹配","拆 JD 时分出必备能力、加分项、业务场景。优先车载 AI、Agent、教育 AI 和出海产品。"],["证据表达","把「做过」改成「问题—你的决策—验证方式—结果」。数据保留范围与来源。"]],tasks:["2h：拆解 20 份上海 AI 产品经理 JD，标出共同要求和自己的对应案例。","1.5h：投递 30 家，建立岗位、薪资、联系人与流程状态表。","1.5h：录制 90 秒自我介绍，回听并删掉空泛形容词。"],output:"岗位能力矩阵、投递表、自我介绍初稿",question:"简历中最能证明 AI 产品评测能力的是？",options:["工具列表写得很长","导航 Agent 的 A–F 对照用例与归因方法","只写自己热爱 AI"],answer:1,why:"面试官更看重你如何定义问题、设计评测并验证修复。",interview:"请用 90 秒介绍自己，并说明为什么适合 20k 档 AI 产品经理。"},
-      {title:"大模型基础认知",phase:0,subtitle:"能解释能力边界，才能设计可靠产品。",morning:"LLM、RAG、工具调用与幻觉速记",focus:"把地点搜索 Agent 的检索、意图解析和输出约束拆开讲，不把检索结果归功于模型本身。",concepts:[["模型与检索","LLM 负责理解与生成；RAG 提供外部知识；工具调用让模型访问地图、数据库等实时服务。"],["常见边界","幻觉、上下文长度、时延、成本和数据权限都会影响产品方案，需要兜底流程。"]],tasks:["2h：画出导航地点搜索 Agent 的输入、检索、生成与失败兜底流程。","1.5h：投递 30 家，优先车载 AI 和 Agent 岗位。","1.5h：练答幻觉、RAG 与微调区别、上下文窗口各 3 遍。"],output:"一页技术流程图、3 题录音",question:"停车位实时价格最适合从哪里取得？",options:["只靠模型记忆","实时地图或停车 API","把提示词写得更长"],answer:1,why:"动态事实应由可信外部服务提供，再由模型解释或组织结果。",interview:"如果地点搜索 Agent 给出不存在的停车场，你如何定位和修复？"},
+      {title:"找准 20k 岗位",phase:0,subtitle:"先把经历翻译成招聘方听得懂的证据。",morning:"20 份 AI 产品经理 JD 对照表 + 能力证据模板",focus:"目标岗位是 AI 产品经理；导航 Agent、153 项需求交付、海外 API 选型是能力证据，不是岗位方向。",concepts:[["岗位匹配","拆 JD 时分出必备能力、加分项、业务场景。优先 AI 应用、Agent、企业服务、教育 AI 和出海 AI 产品岗位。"],["证据表达","把「做过」改成「问题—你的决策—验证方式—结果」。数据保留范围与来源。"]],tasks:["2h：拆解 20 份 AI 产品经理 JD，标出共同要求和自己的对应案例。","1.5h：投递 30 家 AI 产品岗位，建立岗位、薪资、联系人与流程状态表。","1.5h：录制 90 秒自我介绍，回听并删掉空泛形容词。"],output:"岗位能力矩阵、投递表、自我介绍初稿",question:"简历中最能证明 AI 产品评测能力的是？",options:["工具列表写得很长","导航 Agent 的 A–F 对照用例与归因方法","只写自己热爱 AI"],answer:1,why:"面试官更看重你如何定义问题、设计评测并验证修复。",interview:"请用 90 秒介绍自己，并说明为什么适合 20k 档 AI 产品经理。"},
+      {title:"大模型基础认知",phase:0,subtitle:"能解释能力边界，才能设计可靠产品。",morning:"LLM、RAG、工具调用与幻觉速记",focus:"用导航 Agent 作为案例说明检索、意图解析与输出约束，再迁移到客服或知识助手。",concepts:[["模型与检索","LLM 负责理解与生成；RAG 提供外部知识；工具调用让模型访问地图、数据库等实时服务。"],["常见边界","幻觉、上下文长度、时延、成本和数据权限都会影响产品方案，需要兜底流程。"]],tasks:["2h：画出 AI 客服知识助手的输入、检索、生成与失败兜底流程。","1.5h：投递 30 家 AI 应用、Agent 与企业服务产品岗位。","1.5h：练答幻觉、RAG 与微调区别、上下文窗口各 3 遍。"],output:"一页技术流程图、3 题录音",question:"客服政策实时变化时，答案最适合从哪里取得？",options:["只靠模型记忆","经授权的最新知识库","把提示词写得更长"],answer:1,why:"动态事实应由可信外部知识源提供，再由模型组织结果。",interview:"如果客服 Agent 引用了过期政策，你如何定位和修复？"},
       {title:"Prompt 工程",phase:0,subtitle:"让输出可控、可测、可回归。",morning:"角色、输入、约束、示例、输出格式五段模板",focus:"复用你已做过的意图结构化与边界规则，体现真实实践。",concepts:[["写清任务边界","约束包含不能猜测、缺参追问、候选来源、价格与距离单位、JSON 字段。"],["评估优于感觉","同一批用例对比提示词版本，记录成功率、错误类型、时延和成本。"]],tasks:["2h：为地点搜索写一份结构化 Prompt，并设计 10 条边界用例。","1.5h：投递 30 家，按 JD 修改简历项目关键词。","1.5h：模拟讲解重复候选、参数缺失和越界回答的处理。"],output:"Prompt V1 与 10 条用例",question:"用户没说城市时，最稳妥的处理是？",options:["随便猜一个城市","先追问或使用已授权定位","隐藏这个字段"],answer:1,why:"关键参数缺失时应追问，或使用用户已授权且可解释的上下文。",interview:"你如何证明 Prompt V2 比 V1 更好？"},
       {title:"Agent 评测体系",phase:0,subtitle:"把「好用」变成可追踪的质量证据。",morning:"任务成功率、错误归因与回归表",focus:"简历的「回归通过率 100%」必须同时说明测试样本与适用范围。",concepts:[["三层归因","按需求、理解、结果分层，分别排查需求定义、参数解析和候选排序。"],["评测可信度","离线用例、线上日志与人工抽检互补；通过率要写分母、样本构成和回归条件。"]],tasks:["2h：把 A–F 六组对照用例整理为指标、预期、实测和归因表。","1.5h：投递 30 家，优先有 AI 评测需求的岗位。","1.5h：练答「100% 回归通过如何测得、有什么局限」。"],output:"Agent 评测案例一页纸",question:"「回归通过率 100%」最需要补充什么？",options:["更多形容词","测试用例数量、范围和判定标准","更大的标题"],answer:1,why:"没有测试范围，数字无法帮助面试官判断结果的可信度。",interview:"如果上线后完成率下降，但离线评测仍通过，你会如何排查？"},
       {title:"AI 产品设计",phase:1,subtitle:"从用户场景走到可落地方案。",morning:"用户旅程、异常流程与人工兜底模板",focus:"选择「车载语音找停车场」作为贯穿作品集的案例。",concepts:[["场景拆解","写明用户目标、驾驶环境限制、输入方式、系统响应与完成标准。"],["风险兜底","语音误识别、定位失败、无候选、价格过期时，应有追问、重试或人工选择。"]],tasks:["2h：画出车载语音找停车场的正常流程与 4 条异常流程。","1.5h：投递 30 家，强调车机导航量产交付经历。","1.5h：限时回答「设计一个 AI 驾驶助手」并录音复盘。"],output:"用户旅程图、方案草图",question:"驾驶中展示停车候选，首先应考虑？",options:["信息越多越好","低认知负担与安全交互","复杂动效"],answer:1,why:"车载产品应优先降低驾驶场景中的操作与注意力成本。",interview:"你会如何确定停车推荐的第一版范围？"},
@@ -153,18 +185,312 @@
       {title:"终轮与谈薪",phase:2,subtitle:"把成果讲清楚，也把下一步推进清楚。",morning:"终轮问题、谈薪话术与机会优先级表",focus:"20k 是目标月薪；谈判时同时看职责、奖金、试用期和总包。",concepts:[["谈薪准备","先确认岗位级别、职责和完整薪酬结构，再给有依据的期望区间。"],["流程推进","面试后 24 小时内发送针对性补充材料，明确下一轮与决策时间。"]],tasks:["2h：整理 3 个最强项目故事、证据链接和反问清单。","1.5h：投递 30 家并跟进高意向流程。","1.5h：模拟终轮与谈薪，练习目标、底线和总包表达。"],output:"终轮话术卡、机会优先级表",question:"比较两个 offer 时，除月薪还应看？",options:["只看职位名称","职责、成长、奖金、试用期与总包","只看办公楼"],answer:1,why:"完整条件决定实际收益和长期发展空间。",interview:"你的期望薪资为什么是 20k？如果预算低一些呢？"}
     ];
 
+    const FULL_LESSONS = {
+  "1": {
+    "day": 1,
+    "sections": [
+      {
+        "heading": "先筛岗位，再决定要补什么",
+        "body": "20k 档 AI 产品经理的 JD 名称相同，工作却可能完全不同。先看用户与业务：面向个人的 AI 应用重体验、留存；企业服务重工作流、权限、交付；Agent 岗重工具调用、评测与可靠性。把 20 份 JD 按这三类归组，再给每份标记必备条件、加分条件和业务场景。优先投递你能够拿出证据的 AI 应用、Agent、企业服务、教育 AI 和出海 AI 岗位。车机导航只是你已有项目的来源，不应把目标岗位局限在车载领域。"
+      },
+      {
+        "heading": "把经历变成可迁移的能力证据",
+        "body": "招聘方要判断你是否能把 AI 能力做成产品。写经历时按「场景问题→我的判断→如何验证→结果与边界」展开：导航地点搜索 Agent 可证明你会拆场景、定规则、设计 A–F 对照用例并做三层归因；153 项需求的交付可证明复杂需求拆解和协同；停车 API 选型可证明供应商比较；Coze 朗读流可证明教育 AI 工作流设计。不要把项目场景等同于求职方向，也不要把团队成果、未上线指标或示例数字写成自己的真实业绩。"
+      },
+      {
+        "heading": "30 家投递如何兼顾速度与质量",
+        "body": "90 分钟内投 30 家，需要先筛掉不匹配岗位，再用两档处理：10 家重点岗位按 JD 改简历首页与项目顺序，20 家合格岗位使用对应版本快投。每家记录公司、岗位、薪资、渠道、匹配证据、投递时间和下一步日期。不要向完全无关岗位机械投递；若发现回复率持续偏低，优先检查岗位级别、薪资范围和简历前三行，而不是单纯增加数量。投递与学习并行，从 Day 1 就积累真实面试反馈。"
+      }
+    ],
+    "example": {
+      "title": "把导航项目投向通用 Agent 岗",
+      "scenario": "示例 JD 要求：能设计多轮任务、定义 AI 质量指标、协同研发交付；行业不限。以下是对真实简历事实的改写示例，非新增业绩。",
+      "artifact": "岗位要求｜对应证据｜简历表达\n多轮任务设计｜地点搜索 Agent 的意图结构化与四类规则｜「拆解用户查找地点的多轮意图，定义参数补齐和候选约束」\nAI 质量评测｜A–F 六组对照用例与三层归因｜「构建覆盖距离、价格、评分等场景的对照用例，按需求—理解—结果定位偏差」\n复杂交付｜153 项需求、双平台协同｜「拆解规格并推动双平台按节点验收」\n仍需补证据｜线上使用率、模型调用成本、实际收入｜不写未核实数字，面试中说明验证计划",
+      "rationale": "同一个项目可以证明多种通用 AI 产品能力；只改变证据的组织方式，不改变事实。"
+    },
+    "exercise": [
+      "第 0–30 分钟：按学习目标观看两段视频的相关片段，记录「目标用户、信任、反馈、上线迭代」四个关键词。",
+      "第 30–70 分钟：快速浏览 20 份目标薪资接近 20k 的 AI 产品经理 JD，每份约 2 分钟；筛掉纯算法和明显超出经验的管理岗，保留链接。",
+      "第 70–90 分钟：把 JD 归入 AI 应用、Agent、企业服务、教育 AI 或出海 AI，统计最常见的五项能力。",
+      "第 90–110 分钟：为五项能力各写一条真实项目证据；证据不足处标为待补，不编造业绩。",
+      "第 110–120 分钟：选一份重点 JD，改写简历首页定位语。90 秒自我介绍留到今天的面试练习时段。"
+    ],
+    "template": "目标岗位：________（公司／职位／薪资／链接）\n用户与业务场景：________\n必备能力 1／2／3：________\n我已有的证据（项目、我的动作、验证、结果）：________\n缺口及 7 天补法：________\n简历首页定位语：________\n投递日期／渠道／跟进日期：________",
+    "checks": [
+      {
+        "question": "同一导航 Agent 项目投企业服务 AI 岗时，应强调什么？",
+        "answer": "强调可迁移的场景拆解、工作流规则、评测归因和交付方法，并说明如何迁移到企业任务；不必假装做过该行业的真实客户项目。"
+      },
+      {
+        "question": "简历里写「回归通过率 100%」之前要确认什么？",
+        "answer": "确认分母、样本范围、通过标准、回归条件和个人贡献；否则应写清是特定测试集的结果，避免暗示线上所有场景都达标。"
+      }
+    ],
+    "interviewAnswer": "我过去做过 AI 应用和复杂产品交付。以地点搜索 Agent 为例，我从用户意图入手定义结构化规则，用 A–F 六组对照用例覆盖不同候选场景，再按需求、理解、结果三层定位偏差并做回归。这个方法可以迁移到客服、知识库或办公助手等 Agent 产品：先确定任务完成标准，再设计评测和兜底。另一个优势是跨团队交付，我曾拆解 153 项需求并推动双平台协同。现在我希望在 AI 产品经理岗位中把场景、质量和业务指标连接起来；具体业务领域我会从用户任务和数据重新学习。",
+    "mcq": [
+      {
+        "question": "筛选一份 AI 产品经理 JD 时，最先应判断什么？",
+        "options": [
+          "职位名称是否写着 AI",
+          "目标用户、业务场景和必备能力是否匹配",
+          "办公楼是否离家近"
+        ],
+        "answer": 1,
+        "explanation": "岗位名称不足以判断实际工作；先看服务对象、业务目标和能力要求。"
+      },
+      {
+        "question": "把车载 Agent 经历投向通用 Agent 岗，正确做法是？",
+        "options": [
+          "声称自己做过客服 Agent",
+          "突出意图拆解、工具协同和评测归因等可迁移方法",
+          "删除所有 AI 项目"
+        ],
+        "answer": 1,
+        "explanation": "证据可以迁移，但真实项目领域不能改写成没有做过的经历。"
+      },
+      {
+        "question": "投递回复率连续偏低时，优先检查哪一项？",
+        "options": [
+          "简历首页与岗位匹配度、岗位级别和薪资范围",
+          "简历文件名的颜色",
+          "是否把投递量翻倍"
+        ],
+        "answer": 0,
+        "explanation": "先诊断匹配与表达问题，再决定是否调整投递量。"
+      }
+    ],
+    "cloze": [
+      {
+        "sentence": "把经历写成可信证据，可使用「场景问题→我的判断→验证方式→____」结构。",
+        "answer": "结果与边界",
+        "accepted": [
+          "结果",
+          "结果和边界"
+        ],
+        "explanation": "结果体现价值，边界避免把有限样本说成普遍结论。"
+      },
+      {
+        "sentence": "90 分钟投 30 家时，可将其中 ____ 家设为需要针对 JD 调整简历的重点岗位。",
+        "answer": "10",
+        "accepted": [
+          "十",
+          "10家",
+          "十家"
+        ],
+        "explanation": "重点岗位做定制，其余合格岗位使用对应版本快投。"
+      },
+      {
+        "sentence": "导航 Agent 项目在求职中是可迁移能力的 ____，而不是岗位行业限制。",
+        "answer": "证据",
+        "accepted": [
+          "项目证据",
+          "证明"
+        ],
+        "explanation": "用真实项目证明方法，而不是把目标职位限制在车载行业。"
+      }
+    ],
+    "schedule": [
+      30,
+      25,
+      15,
+      50
+    ],
+    "videos": [
+      {
+        "title": "AI 应用用户体验：需求、信任与反馈",
+        "url": "https://youtu.be/VKbCejSICA8",
+        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/12-designing-ux-for-ai-applications/README.md",
+        "source": "微软 Generative AI for Beginners",
+        "minutes": 15,
+        "goal": "记录 AI 产品经理需要判断的用户目标、可信度、透明度和反馈机制；把它们转成 JD 能力关键词。"
+      },
+      {
+        "title": "生成式 AI 应用全生命周期",
+        "url": "https://youtu.be/ewtQY_RJrzs",
+        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/14-the-generative-ai-application-lifecycle/README.md",
+        "source": "微软 Generative AI for Beginners",
+        "minutes": 15,
+        "goal": "记录目标定义、上线、监控、评测与迭代五个环节；逐项对应自己的项目证据。"
+      }
+    ]
+  },
+  "2": {
+    "day": 2,
+    "sections": [
+      {
+        "heading": "模型会生成文字，但不自动知道事实",
+        "body": "大语言模型根据已有上下文预测后续 token，擅长理解、改写、归纳与生成；它本身不是实时数据库。token 是模型处理文本的计量单位，不等于汉字或单词；上下文窗口限制单次请求可处理的输入与输出总量。长对话、检索材料和工具返回都占窗口，并增加费用与时延。作为产品经理，你要决定哪些内容必须传给模型、哪些可以摘要或删去，以及用户问到未知事实时如何表达不确定，而不是只把提示词写长。"
+      },
+      {
+        "heading": "RAG 和工具调用解决不同问题",
+        "body": "RAG 通常先从已授权的文档或知识库检索相关片段，再把片段连同用户问题交给模型生成带依据的回答，适合客服知识库、内部问答等内容相对稳定的任务。工具调用让系统按结构化参数调用外部服务，再把结果交给模型或界面，适合实时价格、订单状态、地图地点等动态任务。两者都不能保证绝对正确：检索可能召回错文档，工具可能超时或返回旧数据。导航 Agent 接高德检索是工具调用场景，也可迁移到客服查订单或办公助手查日程。"
+      },
+      {
+        "heading": "可靠性需要产品层面的设计",
+        "body": "幻觉是输出看似合理但缺少可靠依据，不能仅靠一句「不要编造」解决。应设置来源引用、参数校验、低置信度追问、失败兜底与人工升级，并在评测中记录错误类型。成本要算输入输出 token、检索或 API 调用及人工复核；时延要算模型、检索、工具和网络各段，必要时先给用户进度反馈。隐私上只传完成任务所需的数据，明确权限、脱敏、保存期限和供应商处理边界。产品方案应同时定义质量、成本、速度和风险指标。"
+      }
+    ],
+    "example": {
+      "title": "从停车查询迁移到企业客服",
+      "scenario": "用户问「附近还有价格低于 20 元的停车场吗？」与「我的订单为什么还没发货？」都需要模型理解意图，但实时事实来自不同工具。以下为方案示意，不是已上线效果。",
+      "artifact": "输入：用户问题＋已授权的位置或订单身份\n步骤 1：模型提取意图与必要参数；缺少位置／订单号则追问\n步骤 2A（停车）：调用地图或停车 API，返回候选、更新时间、价格单位\n步骤 2B（客服）：调用有权限的订单系统；另用 RAG 检索配送政策\n步骤 3：校验返回值，只根据工具事实回答；政策回答附来源\n步骤 4：超时或无结果时说明原因并提供重试或人工入口\n指标：任务完成率、事实错误率、P95 时延、单次成本",
+      "rationale": "模型负责理解与表达；知识库提供政策依据；工具提供实时业务状态；产品规则负责权限、校验与兜底。"
+    },
+    "exercise": [
+      "第 0–50 分钟：按卡片目标观看大模型、语义搜索与工具调用视频的相关片段；每段写一句与 AI 产品决策的关系。",
+      "第 50–75 分钟：选「客服查订单」，画出用户输入、意图提取、知识库／工具、回答、失败兜底五步流程。",
+      "第 75–100 分钟：写出参数缺失、检索为空、工具超时、过期数据、权限不足和模型编造六种失败处理规则。",
+      "第 100–110 分钟：为流程定义任务成功率、事实错误率、P95 时延和单次成本，不填无来源的目标数。",
+      "第 110–120 分钟：用两分钟口头解释 RAG 与工具调用的区别；正式录音练习放在今天的面试练习时段。"
+    ],
+    "template": "用户任务：________\n模型负责：意图理解／参数提取／回答组织中的________\n知识来源（RAG，可选）：________；文档权限与引用方式：________\n实时工具（可选）：________；必要参数：________；超时与失败规则：________\n不确定时的回答或人工兜底：________\n质量指标：________；P95 时延：________；单次成本构成：________\n隐私边界与数据保留：________",
+    "checks": [
+      {
+        "question": "客服机器人回答退款政策和查询某位用户当前订单，分别更适合什么？",
+        "answer": "退款政策可从已授权知识库检索，再由模型引用生成，即 RAG；当前订单应通过鉴权后的订单系统工具调用获取。两者可以组合。"
+      },
+      {
+        "question": "为什么把更多材料塞进上下文，不一定让答案更可靠？",
+        "answer": "材料会占用 token 窗口、增加费用与时延；无关或过期内容还会干扰模型。需要筛选来源、控制权限、标注时间并做结果校验。"
+      }
+    ],
+    "interviewAnswer": "我会先区分模型生成和事实来源。模型适合解析用户意图、组织回答，但停车价格或订单状态是动态数据，应由有权限的 API 提供；企业政策则可以通过 RAG 检索已审核文档，并在回答中给出来源。以我做过的地点搜索 Agent 为例，我会先校验位置、距离和价格等参数，再调用检索服务，处理重复候选与无结果场景。迁移到客服产品时，方法相同，但需要额外关注用户鉴权和个人信息。上线前我会用任务完成率、事实错误率、P95 时延和单次成本评估方案，并准备超时重试和人工兜底。",
+    "mcq": [
+      {
+        "question": "大模型的上下文窗口最准确的理解是？",
+        "options": [
+          "单次请求可处理的输入和输出总量有上限",
+          "模型永久记住所有聊天内容",
+          "只限制用户输入，不限制工具返回"
+        ],
+        "answer": 0,
+        "explanation": "输入、历史对话、检索片段、工具返回和输出都会占用上下文。"
+      },
+      {
+        "question": "企业客服需要回答最新订单状态，最合适的数据来源是？",
+        "options": [
+          "只问模型记忆",
+          "鉴权后的订单系统工具",
+          "旧版 FAQ 文档"
+        ],
+        "answer": 1,
+        "explanation": "订单状态是实时且涉及权限的业务事实，需由系统工具提供。"
+      },
+      {
+        "question": "RAG 检索到错误文档时，产品应如何处理？",
+        "options": [
+          "照样生成确定答案",
+          "校验来源与权限，无法确认时说明不确定或转人工",
+          "把温度调高"
+        ],
+        "answer": 1,
+        "explanation": "RAG 不等于事实保证，仍需来源校验、权限控制和兜底。"
+      }
+    ],
+    "cloze": [
+      {
+        "sentence": "模型处理文本的计量单位是 ____，它不一定等于一个汉字或一个单词。",
+        "answer": "token",
+        "accepted": [
+          "Token",
+          "tokens"
+        ],
+        "explanation": "不同分词方式下，一个词或汉字与 token 的对应关系并不固定。"
+      },
+      {
+        "sentence": "检索已授权知识库片段并交给模型生成回答的常见模式叫 ____。",
+        "answer": "RAG",
+        "accepted": [
+          "检索增强生成",
+          "rag"
+        ],
+        "explanation": "RAG 是 Retrieval-Augmented Generation，即检索增强生成。"
+      },
+      {
+        "sentence": "实时订单状态、地图地点或停车价格，应优先通过有权限的 ____ 获取。",
+        "answer": "工具调用",
+        "accepted": [
+          "API",
+          "接口调用",
+          "外部工具"
+        ],
+        "explanation": "动态事实来自外部业务系统，模型负责解释与组织结果。"
+      }
+    ],
+    "schedule": [
+      50,
+      25,
+      15,
+      30
+    ],
+    "videos": [
+      {
+        "title": "生成式 AI 与大模型基础",
+        "url": "https://youtu.be/lFXQkBvEe0o",
+        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/01-introduction-to-genai/README.md",
+        "source": "微软 Generative AI for Beginners",
+        "minutes": 20,
+        "goal": "抓住 token、根据上下文生成、能力与局限，不需记 Transformer 数学细节。"
+      },
+      {
+        "title": "语义搜索与 Embedding",
+        "url": "https://youtu.be/W0-nzXjOjr0",
+        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/08-building-search-applications/README.md",
+        "source": "微软 Generative AI for Beginners",
+        "minutes": 15,
+        "goal": "比较关键词搜索与语义搜索；理解检索如何为 RAG 提供可信上下文。"
+      },
+      {
+        "title": "工具调用如何连接外部服务",
+        "url": "https://youtu.be/DgUdCLX8qYQ",
+        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/11-integrating-with-function-calling/README.md",
+        "source": "微软 Generative AI for Beginners",
+        "minutes": 15,
+        "goal": "识别模型提出调用、应用执行工具、工具结果回传、模型生成最终回答的四步。"
+      }
+    ]
+  }
+};
     const KEY = "ai-pm-15day-progress-v1";
-    let state = {checks:{},quiz:{},notes:{},blockers:{},active:1};
+    let state = {checks:{},quiz:{},mcq:{},cloze:{},clozeInput:{},clozeTried:{},videos:{},notes:{},blockers:{},active:1};
     try { const stored = JSON.parse(localStorage.getItem(KEY)); if(stored && typeof stored === "object") state = {...state,...stored}; } catch(e) {}
     if(!Number.isInteger(state.active) || state.active < 1 || state.active > 15) state.active = 1;
     let lastAnswer = null;
     const phases = ["基础认知","产品实战","作品集与面试"];
     const blockerTips = {tech:"先用导航 Agent 流程图复述模型、检索与工具调用，再做当日任务。",portfolio:"先完成一页能展示的案例，再补美化；优先写你的决策和证据。",interview:"先录 2 分钟回答并回听，删掉空话，再练追问。",apply:"先检查目标岗位是否匹配，再修改简历首页关键词；保留投递记录。"};
     const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const validUrl = value => {try{const url=new URL(value);return url.protocol==="https:"?url.href:"#";}catch(e){return "#";}};
+    const norm = value => String(value ?? "").trim().toLowerCase().replace(/\s+/g,"");
     function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("本机无法保存进度，请复制进度留存");}}
     function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600);}
     function doneCount(n){let c=0;for(let i=0;i<3;i++)if(state.checks[n+"-"+i])c++;return c;}
-    function isDone(n){return doneCount(n)===3 && !!state.quiz[n];}
+    function quizComplete(n){const full=FULL_LESSONS[n];return full?full.mcq.every((q,i)=>state.mcq[n+"-"+i]===q.answer)&&full.cloze.every((_,i)=>!!state.cloze[n+"-"+i]):!!state.quiz[n];}
+    function isDone(n){return doneCount(n)===3 && quizComplete(n);}
+    function renderFullCourse(n,full){
+      const videos=(full.videos||[]).map((v,i)=>'<div class="video-card"><span class="play-icon" aria-hidden="true">▶</span><div class="video-info"><a href="'+esc(validUrl(v.url))+'" target="_blank" rel="noopener noreferrer">'+esc(v.title)+' · 看视频 ↗</a><div class="video-meta">'+esc(v.source)+' · 建议观看 '+esc(v.minutes)+' 分钟</div><p>'+esc(v.goal)+'</p><a class="read-link" href="'+esc(validUrl(v.chineseUrl))+'" target="_blank" rel="noopener noreferrer">中文讲义 / 视频打不开时使用 ↗</a></div><label class="video-check"><input type="checkbox" data-video="'+i+'" '+(state.videos[n+"-"+i]?"checked":"")+'>已学习</label></div>').join("");
+      const sections=full.sections.map((s,i)=>'<article class="lesson-chapter"><span class="chapter-num">LESSON 0'+(i+1)+'</span><h4>'+esc(s.heading)+'</h4><p>'+esc(s.body)+'</p></article>').join("");
+      const example=full.example;
+      const schedule=full.schedule||[20,30,20,50];
+      return '<div class="course-intro"><strong>📚 Day '+n+' 完整课程</strong><p>视频建立直觉，正文讲清框架，示范案例与模板帮你完成今天的作品。以下学习时间共 2 小时；投递和面试练习另按页面上方时间安排。</p><div class="study-steps"><div class="study-step"><b>'+schedule[0]+' 分钟</b>视频导入</div><div class="study-step"><b>'+schedule[1]+' 分钟</b>知识精读</div><div class="study-step"><b>'+schedule[2]+' 分钟</b>案例拆解</div><div class="study-step"><b>'+schedule[3]+' 分钟</b>动手产出</div></div></div>'+
+        '<section class="section"><h3><span class="section-icon">▶</span>视频学习</h3><div class="video-list">'+videos+'</div><p class="small-note">视频链接取自微软官方课程仓库；当前环境无法核验 YouTube 播放和字幕。每段均附可访问的简体中文讲义。</p></section>'+
+        '<section class="section"><h3><span class="section-icon">📖</span>课程正文</h3>'+sections+'</section>'+
+        '<section class="section"><h3><span class="section-icon">✦</span>跟着案例学</h3><div class="example-card"><h4>'+esc(example.title)+'</h4><p><b>场景：</b>'+esc(example.scenario)+'</p><pre class="sample-pre">'+esc(example.artifact)+'</pre><p><b>为什么这样做：</b>'+esc(example.rationale)+'</p></div></section>'+
+        '<section class="section"><h3><span class="section-icon">✍</span>动手练习</h3><ol class="practice-list">'+full.exercise.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ol></section>'+
+        '<section class="section"><h3><span class="section-icon">▦</span>可复制模板</h3><div class="template-card"><div class="template-head"><span>直接填入你的真实经历</span><button type="button" class="small-btn" id="copyTemplate">复制模板</button></div><pre>'+esc(full.template)+'</pre></div></section>';
+    }
+    function renderFullQuiz(n,full){
+      const mcq=full.mcq.map((q,i)=>{
+        const selected=state.mcq[n+"-"+i],right=selected===q.answer;
+        return '<div class="quiz-item"><strong>选择题 '+(i+1)+' · '+esc(q.question)+'</strong><div class="choices">'+q.options.map((option,j)=>'<button type="button" class="choice '+(selected===j?(right?"correct":"wrong"):"")+'" data-mcq="'+i+'" data-opt="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(option)+'</button>').join("")+'</div><p class="quiz-result">'+(selected===undefined?"选择后查看解析。":(right?"✓ 正确。":"再试一次。")+esc(q.explanation))+'</p></div>';
+      }).join("");
+      const cloze=full.cloze.map((q,i)=>{
+        const key=n+"-"+i,correct=!!state.cloze[key],attempt=state.clozeInput[key];
+        return '<div class="quiz-item"><strong>填空题 '+(i+1)+' · '+esc(q.sentence)+'</strong><div class="cloze-row"><input class="cloze-input" data-cloze="'+i+'" aria-label="填空题 '+(i+1)+' 的答案" placeholder="输入关键词" value="'+esc(attempt||"")+'"><button type="button" class="cloze-check" data-check-cloze="'+i+'">检查</button></div><p class="quiz-result">'+(correct?"✓ 正确。"+esc(q.explanation):state.clozeTried[key]?"还不对，回看课程正文后再试。":attempt?"点击检查，答对后查看解析。":"输入答案，再点击检查。")+'</p></div>';
+      }).join("");
+      const checks=full.checks.map((item,i)=>'<details class="quiz-item"><summary><strong>思考题 '+(i+1)+' · '+esc(item.question)+'</strong></summary><p class="quiz-result">'+esc(item.answer)+'</p></details>').join("");
+      return '<section class="section"><h3><span class="section-icon">◆</span>过关练习 <small style="color:#9ba6b5;font-size:12px">'+(quizComplete(n)?"已通过":"3 道选择 + 3 道填空")+'</small></h3><div class="full-quiz">'+mcq+cloze+checks+'</div></section>';
+    }
     function navigate(n){if(n<1||n>15)return;state.active=n;lastAnswer=null;save();render();$("lesson").scrollIntoView({block:"start",behavior:"smooth"});}
     function renderPath(){
       const nav=$("dayList");nav.innerHTML="";
@@ -179,7 +505,7 @@
       const active=nav.querySelector(".active");if(active && window.innerWidth<=720)active.scrollIntoView({block:"nearest",inline:"center"});
     }
     function renderLesson(){
-      const n=state.active,day=DAYS[n-1],completed=doneCount(n),answered=!!state.quiz[n];
+      const n=state.active,day=DAYS[n-1],full=FULL_LESSONS[n],completed=doneCount(n),answered=quizComplete(n);
       const phaseClass=day.phase===0?"green":day.phase===1?"orange":"";
       const previousBlock=state.blockers[n-1];
       const catchup=n>1&&!isDone(n-1) ? 'Day '+(n-1)+' 仍有未完成环节；今日学习时间先用 20 分钟补最关键的一项。' : "";
@@ -187,35 +513,44 @@
       const boost=catchup||blockHelp ? '<div class="boost">🔁 进度调整：'+catchup+(catchup&&blockHelp?" ":"")+blockHelp+'</div>' : "";
       $("lesson").innerHTML=
         '<div class="lesson-header"><span class="phase-chip '+phaseClass+'">✦ '+phases[day.phase]+'</span><span class="day-count">第 '+n+' / 15 天</span></div>'+
-        '<h2>'+day.title+'</h2><p class="subtitle">'+day.subtitle+'</p>'+
+        '<h2>'+day.title+'</h2><p class="subtitle">'+day.subtitle+'</p><span class="course-flag '+(full?"":"preview")+'">'+(full?"完整课程 · 视频 + 正文 + 练习":"学习计划预览")+'</span>'+
         '<div class="time-grid"><div class="time-cell"><strong>2 小时</strong><span>学习与作品</span></div><div class="time-cell"><strong>1.5 小时</strong><span>投递 30 家</span></div><div class="time-cell"><strong>1.5 小时</strong><span>面试练习</span></div></div>'+
         '<div class="morning"><strong>☀️ 09:00 学习包</strong><p>'+day.morning+'</p></div>'+boost+
         '<section class="section"><h3><span class="section-icon">✧</span>今天要掌握</h3><div class="concept-grid">'+day.concepts.map((c,i)=>'<article class="concept"><span class="num">0'+(i+1)+' / 核心知识</span><strong>'+c[0]+'</strong><p>'+c[1]+'</p></article>').join("")+'</div><div class="focus">⭐ 重点：'+day.focus+'</div></section>'+
+        (full?renderFullCourse(n,full):"")+
         '<section class="section"><h3><span class="section-icon">✓</span>今日任务 <small style="color:#9ba6b5;font-size:12px"> '+completed+'/3</small></h3><div class="task-list">'+day.tasks.map((task,i)=>'<label class="task '+(state.checks[n+"-"+i]?"checked":"")+'"><input type="checkbox" data-task="'+i+'" '+(state.checks[n+"-"+i]?"checked":"")+'><span class="check" aria-hidden="true">✓</span><span class="task-body"><em>任务 0'+(i+1)+'</em>'+task+'</span></label>').join("")+'</div></section>'+
-        '<section class="section"><h3><span class="section-icon">◆</span>过关测验</h3><div class="quiz"><p class="quiz-question">'+day.question+'</p><div class="choices">'+day.options.map((option,i)=>'<button type="button" class="choice '+((answered&&i===day.answer)||(lastAnswer&&lastAnswer.day===n&&lastAnswer.index===i&&i===day.answer)?"correct":"")+(lastAnswer&&lastAnswer.day===n&&lastAnswer.index===i&&i!==day.answer?" wrong":"")+'" data-choice="'+i+'">'+String.fromCharCode(65+i)+'. '+option+'</button>').join("")+'</div><p class="quiz-feedback" id="quizFeedback">'+((answered||lastAnswer&&lastAnswer.day===n)?((answered?"答对了！":"再想一想。")+day.why):"选出答案，检验今天的关键概念。")+'</p></div></section>'+
-        '<section class="section"><h3><span class="section-icon">🎙</span>面试题</h3><div class="interview"><span>💬</span><div><b>请试着说出来</b><p>'+day.interview+'</p></div></div></section>'+
+        (full?renderFullQuiz(n,full):'<section class="section"><h3><span class="section-icon">◆</span>过关测验</h3><div class="quiz"><p class="quiz-question">'+day.question+'</p><div class="choices">'+day.options.map((option,i)=>'<button type="button" class="choice '+((answered&&i===day.answer)||(lastAnswer&&lastAnswer.day===n&&lastAnswer.index===i&&i===day.answer)?"correct":"")+(lastAnswer&&lastAnswer.day===n&&lastAnswer.index===i&&i!==day.answer?" wrong":"")+'" data-choice="'+i+'">'+String.fromCharCode(65+i)+'. '+option+'</button>').join("")+'</div><p class="quiz-feedback" id="quizFeedback">'+((answered||lastAnswer&&lastAnswer.day===n)?((answered?"答对了！":"再想一想。")+day.why):"选出答案，检验今天的关键概念。")+'</p></div></section>')+
+        '<section class="section"><h3><span class="section-icon">🎙</span>面试题</h3><div class="interview"><span>💬</span><div><b>请试着说出来</b><p>'+day.interview+'</p>'+(full?'<details class="interview-answer"><summary>练完后展开示范回答</summary><p>'+esc(full.interviewAnswer)+'</p></details>':"")+'</div></div></section>'+
         '<section class="section"><h3><span class="section-icon">📦</span>今日产出物</h3><div class="output">'+day.output+'</div></section>'+
         '<section class="section"><h3><span class="section-icon">📝</span>学习复盘</h3><div class="feedback-row"><textarea id="notes" aria-label="记录今日完成情况和面试反馈" placeholder="写下完成情况、错题、面试反馈……"></textarea><div><select id="blocker" aria-label="选择今日卡点"><option value="">今天的主要卡点</option><option value="tech">技术理解</option><option value="portfolio">作品集制作</option><option value="interview">面试表达</option><option value="apply">投递效率</option></select><p class="small-note">明天打开页面时显示对应补强提示。复制进度发到对话中，可继续个性化更新内容。</p></div></div></section>'+
         '<div class="lesson-nav"><button type="button" id="prevBtn" class="nav-btn" '+(n===1?"disabled":"")+'>← 上一天</button><button type="button" id="nextBtn" class="nav-btn primary" '+(n===15?"disabled":"")+'>下一天 →</button></div>';
       $("notes").value=state.notes[n]||"";$("blocker").value=state.blockers[n]||"";
       $("lesson").querySelectorAll("[data-task]").forEach(input=>input.onchange=()=>{state.checks[n+"-"+input.dataset.task]=input.checked;save();render();});
       $("lesson").querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{const index=Number(btn.dataset.choice);lastAnswer={day:n,index};if(index===day.answer){state.quiz[n]=true;save();toast("答对了！获得 40 XP ✨");}render();});
+      if(full){
+        $("lesson").querySelectorAll("[data-video]").forEach(input=>input.onchange=()=>{state.videos[n+"-"+input.dataset.video]=input.checked;save();});
+        $("lesson").querySelectorAll("[data-mcq]").forEach(btn=>btn.onclick=()=>{state.mcq[n+"-"+btn.dataset.mcq]=Number(btn.dataset.opt);save();render();});
+        $("lesson").querySelectorAll("[data-cloze]").forEach(input=>input.oninput=()=>{const i=Number(input.dataset.cloze),key=n+"-"+i,q=full.cloze[i];state.clozeInput[key]=input.value;state.clozeTried[key]=false;if(![q.answer,...(q.accepted||[])].some(a=>norm(a)===norm(input.value)))state.cloze[key]=false;save();});
+        $("lesson").querySelectorAll("[data-check-cloze]").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.checkCloze),q=full.cloze[i],key=n+"-"+i,attempt=norm(state.clozeInput[key]);state.cloze[key]=[q.answer,...(q.accepted||[])].some(a=>norm(a)===attempt&&attempt!=="");state.clozeTried[key]=true;save();render();toast(state.cloze[key]?"填对了！":"再想一想，看看课程正文");});
+        $("copyTemplate").onclick=()=>copyAny(full.template,"模板已复制");
+      }
       $("notes").oninput=e=>{state.notes[n]=e.target.value;save();};
       $("blocker").onchange=e=>{state.blockers[n]=e.target.value;save();};
       $("prevBtn").onclick=()=>navigate(n-1);$("nextBtn").onclick=()=>navigate(n+1);
     }
     function renderSide(){
       let tasks=0,quizzes=0,finished=0;
-      for(let n=1;n<=15;n++){tasks+=doneCount(n);if(state.quiz[n])quizzes++;if(isDone(n))finished++;}
+      for(let n=1;n<=15;n++){tasks+=doneCount(n);if(quizComplete(n))quizzes++;if(isDone(n))finished++;}
       const pct=Math.round((tasks+quizzes)/60*100),xp=tasks*20+quizzes*40;
       $("sidePanel").innerHTML='<div class="side-top"><h3>我的冲刺进度</h3><span class="flame" aria-hidden="true">🔥</span></div><div class="ring" style="--pct:'+pct+'%"><div class="ring-inner"><strong>'+pct+'%</strong><span>总进度</span></div></div><div class="progress-caption">已经完成 '+finished+' / 15 天</div><div class="stat-pair"><span>⭐ 累计经验值</span><b>'+xp+' XP</b></div><div class="stat-pair"><span>✅ 今日任务</span><b>'+doneCount(state.active)+' / 3</b></div><div class="stat-pair"><span>📨 投递目标</span><b>30 家 / 天</b></div><div class="side-heading">你的经历优势</div><div class="strength"><span>🚗</span>车机导航 Agent 与评测</div><div class="strength"><span>🌍</span>海外产品与多语言协作</div><div class="strength"><span>📚</span>教育 AI 工作流实践</div><div class="side-heading">两周冲刺提醒</div><ol class="reminders"><li>从 Day 1 同步投递和面试，回复率偏低就调整简历首页。</li><li>结果数字讲清样本与口径；ROI 假设不要写成真实业绩。</li><li>面后 24 小时补充材料，及时推进下一轮。</li></ol><div class="side-tip">每天 09:00 打开对应学习包；进度仅存在当前设备，换设备请先复制进度。</div><button id="copyBtn" class="copy-btn" type="button">复制进度，发给我更新计划 ↗</button>';
       $("copyBtn").onclick=copyProgress;
     }
     function copyProgress(){
-      const n=state.active,text="AI 产品经理 15 天计划进度\n当前 Day "+n+"："+DAYS[n-1].title+"\n已完成天数："+DAYS.filter((_,i)=>isDone(i+1)).length+"/15\n今日任务："+doneCount(n)+"/3；测验："+(state.quiz[n]?"通过":"未通过")+"\n今日卡点："+({tech:"技术理解",portfolio:"作品集制作",interview:"面试表达",apply:"投递效率"}[state.blockers[n]]||"未选择")+"\n今日复盘："+(state.notes[n]||"未填写")+"\n请根据以上进度更新明天的学习内容。";
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast("进度已复制，粘贴到对话即可"),()=>fallbackCopy(text));}else fallbackCopy(text);
+      const n=state.active,text="AI 产品经理 15 天计划进度\n当前 Day "+n+"："+DAYS[n-1].title+"\n已完成天数："+DAYS.filter((_,i)=>isDone(i+1)).length+"/15\n今日任务："+doneCount(n)+"/3；测验："+(quizComplete(n)?"通过":"未通过")+"\n今日卡点："+({tech:"技术理解",portfolio:"作品集制作",interview:"面试表达",apply:"投递效率"}[state.blockers[n]]||"未选择")+"\n今日复盘："+(state.notes[n]||"未填写")+"\n请根据以上进度更新明天的学习内容。";
+      copyAny(text,"进度已复制，粘贴到对话即可");
     }
-    function fallbackCopy(text){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand("copy");area.remove();toast(ok?"进度已复制，粘贴到对话即可":"复制失败，请手动复制复盘内容");}
+    function copyAny(text,message){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast(message),()=>fallbackCopy(text,message));}else fallbackCopy(text,message);}
+    function fallbackCopy(text,message){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand("copy");area.remove();toast(ok?message:"复制失败，请手动复制内容");}
     function render(){renderPath();renderLesson();renderSide();}
     $("printBtn").onclick=()=>window.print();
     render();
