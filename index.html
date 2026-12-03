@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#58b92d">
+  <meta name="description" content="面向 AI 产品经理岗位的 15 天冲刺学习路径：课程、练习、投递和面试打卡。">
+  <title>15 Day · AI 产品经理冲刺营</title>
+  <style>
+    :root{--green:#58b92d;--green-dark:#347e18;--ink:#25324b;--muted:#768299;--line:#e7ebf1;--cream:#f7faf4;--white:#fff;--purple:#7661d5;--orange:#f3a52c;--shadow:0 16px 42px rgba(29,55,44,.08)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#f6f8f5;color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55}
+    button,textarea,select{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8fdd6b;outline-offset:3px}
+    .shell{max-width:1440px;margin:auto;padding:0 26px 42px}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:900;letter-spacing:-.5px}
+    .brand-mark{width:38px;height:38px;display:grid;place-items:center;background:var(--green);color:#fff;border-radius:13px;box-shadow:0 5px 0 var(--green-dark);font-size:24px;transform:rotate(-8deg)}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:800}
+    .icon-btn{border:1px solid var(--line);background:#fff;border-radius:13px;padding:9px 13px;color:var(--ink);font-weight:800}
+    .hero{position:relative;overflow:hidden;min-height:205px;border-radius:30px;background:linear-gradient(118deg,#57c732,#3aa329);box-shadow:0 10px 0 #2e8a20;color:#fff;padding:31px 38px;margin-bottom:30px}
+    .hero:after{content:"";position:absolute;right:-50px;top:-100px;width:410px;height:410px;border:2px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 70px rgba(255,255,255,.045),0 0 0 150px rgba(255,255,255,.045)}
+    .eyebrow{margin:0 0 7px;text-transform:uppercase;font-size:12px;font-weight:900;letter-spacing:2px;opacity:.85}
+    .hero h1{position:relative;z-index:1;margin:0;font-size:clamp(28px,3.3vw,47px);line-height:1.2;letter-spacing:-1px}
+    .hero p:last-of-type{position:relative;z-index:1;max-width:650px;margin:12px 0 0;color:#eaffdf;font-size:14px}
+    .hero-badges{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .hero-badges span{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
+    .hero-art{position:absolute;right:8%;bottom:-20px;z-index:1;font-size:140px;line-height:1;filter:drop-shadow(12px 12px 0 rgba(29,88,22,.22));transform:rotate(-12deg)}
+    .layout{display:grid;grid-template-columns:225px minmax(0,1fr) 265px;gap:22px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+    .path-panel,.side-panel{position:sticky;top:18px}
+    .path-panel{padding:19px 13px 15px;max-height:calc(100vh - 36px);overflow:auto}
+    .panel-title{font-size:14px;font-weight:900;margin:2px 10px 14px}
+    .phase-label{margin:18px 10px 8px;font-size:11px;font-weight:900;letter-spacing:1px;color:#9ba6b5}
+    .day-list{display:flex;flex-direction:column;gap:5px}
+    .day-link{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:2px solid transparent;background:transparent;border-radius:15px;padding:8px 9px;color:#5c687b;font-size:13px;font-weight:800}
+    .day-link:hover{background:#f4f9f1}
+    .day-link.active{border-color:#b8e9a2;background:#edf9e7;color:#347e18}
+    .day-link.done .day-dot{background:var(--green);color:#fff;box-shadow:0 3px 0 #3b9021}
+    .day-dot{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:#ecf0f5;color:#8b97a8;font-size:13px}
+    .day-link.active .day-dot{background:var(--green);color:#fff}
+    .lesson{padding:25px 29px 28px;min-width:0}
+    .lesson-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .phase-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#f0ebff;color:#6b53ca;font-size:11px;font-weight:900}
+    .phase-chip.orange{background:#fff3dd;color:#b97511}.phase-chip.green{background:#eaf8e4;color:#398a20}
+    .day-count{color:#a1abba;font-size:12px;font-weight:900}
+    .lesson h2{font-size:clamp(26px,3vw,37px);line-height:1.2;margin:15px 0 7px;letter-spacing:-1px}
+    .subtitle{margin:0;color:var(--muted);font-size:14px}
+    .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+    .time-cell{padding:12px 10px;border:1px solid var(--line);border-radius:15px;text-align:center;background:#fbfcfd}
+    .time-cell strong{display:block;font-size:15px;color:var(--ink)}.time-cell span{font-size:11px;color:var(--muted);font-weight:700}
+    .section{margin-top:25px}.section h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:0 0 12px}
+    .section-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#e9f7e4;color:#398c22;font-size:17px}
+    .morning{display:flex;gap:13px;align-items:center;padding:14px 16px;border-radius:17px;background:#fff9e9;border:1px solid #ffebbb}
+    .morning strong{white-space:nowrap;color:#ad7110;font-size:13px}.morning p{margin:0;font-size:13px;font-weight:700}
+    .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .concept{background:#f8fafc;border:1px solid var(--line);border-radius:17px;padding:15px}
+    .concept .num{font-size:11px;font-weight:900;color:var(--green-dark);letter-spacing:1px}
+    .concept strong{display:block;font-size:14px;margin:3px 0 6px}
+    .concept p{margin:0;color:#647086;font-size:12.5px}
+    .focus{margin-top:11px;padding:11px 14px;background:#edf8e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0;color:#3c7330;font-size:13px;font-weight:700}
+    .task-list{display:grid;gap:9px}
+    .task{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:16px;cursor:pointer;transition:.15s}
+    .task:hover{border-color:#bbdfa9}.task.checked{background:#f3fbf0;border-color:#bde5ad}
+    .task input{position:absolute;opacity:0;width:1px;height:1px}
+    .check{width:24px;height:24px;flex:none;border:2px solid #cbd4df;border-radius:8px;display:grid;place-items:center;color:transparent;font-size:16px;font-weight:900}
+    .task.checked .check{background:var(--green);border-color:var(--green);color:#fff}
+    .task-body{font-size:13px;font-weight:700}.task-body em{display:block;font-size:11px;color:#98a3b2;font-style:normal;font-weight:900;margin-bottom:2px}
+    .task.checked .task-body{text-decoration:line-through;text-decoration-color:#aab5aa;color:#879884}
+    .task input:focus-visible + .check{outline:3px solid #8fdd6b;outline-offset:3px}
+    .quiz{background:#f7f4ff;border:1px solid #e9e1ff;border-radius:18px;padding:17px}
+    .quiz-question{font-size:14px;font-weight:900;margin:0 0 12px}
+    .choices{display:grid;gap:8px}
+    .choice{width:100%;text-align:left;background:#fff;border:1px solid #e3dafa;border-radius:11px;padding:10px 12px;font-size:12.5px;color:#554977;font-weight:700}
+    .choice:hover{border-color:#947ee2}.choice.correct{background:#e9f8e4;border-color:#9dd78b;color:#337d1d}.choice.wrong{background:#fff0ee;border-color:#f0aaa2;color:#a63f35}
+    .quiz-feedback{margin:11px 0 0;font-size:12px;font-weight:800;color:#5f4fa4}
+    .interview{display:flex;gap:12px;background:#fff9f0;border:1px solid #f9e6cb;padding:15px;border-radius:16px;font-size:13px}
+    .interview b{color:#a66b14}.interview p{margin:3px 0 0;color:#6d6d71}
+    .output{padding:14px 16px;background:#ecf8e8;border-radius:15px;color:#3d792a;font-size:13px;font-weight:800}
+    .feedback-row{display:grid;grid-template-columns:1fr 170px;gap:10px}
+    textarea,select{width:100%;border:1px solid #dfe5ec;border-radius:12px;background:#fff;color:var(--ink);padding:11px 12px;font-size:13px}
+    textarea{min-height:85px;resize:vertical}select{height:45px}
+    .small-note{font-size:11px;color:#9aa5b4;margin:7px 0 0}
+    .boost{border:1px solid #d8e7ff;background:#f0f6ff;border-radius:13px;padding:12px 14px;font-size:12px;font-weight:700;color:#456391;margin-top:12px}
+    .lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+    .nav-btn{border:2px solid var(--line);background:#fff;color:#6a778a;padding:11px 16px;border-radius:13px;font-weight:900;font-size:13px}
+    .nav-btn.primary{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 4px 0 var(--green-dark)}
+    .nav-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+    .side-panel{padding:20px}
+    .side-top{display:flex;align-items:center;justify-content:space-between}
+    .side-top h3{font-size:15px;margin:0}.flame{font-size:22px}
+    .ring{width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--green) var(--pct),#edf1f3 0);margin:18px auto 12px;display:grid;place-items:center}
+    .ring-inner{width:102px;height:102px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ring-inner strong{font-size:26px;line-height:1}.ring-inner span{font-size:11px;color:var(--muted);font-weight:800;margin-top:4px}
+    .progress-caption{text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+    .stat-pair{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:700}
+    .stat-pair b{color:var(--ink);font-size:13px}
+    .side-heading{font-size:13px;font-weight:900;margin:22px 0 9px}
+    .strength{display:flex;align-items:center;gap:8px;padding:8px 0;color:#677489;font-size:12px;font-weight:700}
+    .strength span{width:27px;height:27px;border-radius:9px;background:#f2f5fa;display:grid;place-items:center}
+    .reminders{margin:0;padding-left:18px;color:#69778a;font-size:11px;font-weight:700}.reminders li{margin:7px 0}
+    .side-tip{padding:12px;border-radius:13px;background:#fff8e7;color:#906b25;font-size:11px;font-weight:700;margin:17px 0}
+    .copy-btn{width:100%;border:2px solid var(--green);background:#fff;color:var(--green-dark);border-radius:12px;padding:10px;font-weight:900;font-size:12px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#25324b;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+    .toast.show{opacity:1}
+    footer{text-align:center;color:#9ba5ae;font-size:11px;margin:27px 0 0}
+    @media(max-width:1120px){.layout{grid-template-columns:210px minmax(0,1fr)}.side-panel{position:static;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.side-top,.ring,.progress-caption{grid-column:1}.stat-pair,.side-heading,.strength,.side-tip,.copy-btn{grid-column:2}.ring{margin:6px auto}.side-heading{margin-top:4px}}
+    @media(max-width:720px){.shell{padding:0 13px 30px}.topbar{height:64px}.brand{font-size:15px}.brand-mark{width:32px;height:32px;font-size:19px}.top-actions .pill{display:none}.hero{padding:25px 21px;min-height:190px;margin-bottom:21px;border-radius:23px}.hero-art{font-size:72px;right:1%;bottom:-8px;opacity:.45}.hero p:last-of-type{padding-right:20px;font-size:12px}.hero-badges{gap:5px;margin-top:16px}.hero-badges span{font-size:10px}.layout{display:block}.path-panel{position:static;max-height:none;margin-bottom:15px;padding:14px 11px}.path-panel .panel-title{margin-bottom:7px}.phase-label{display:none}.day-list{flex-direction:row;overflow-x:auto;padding:4px 2px 9px;scroll-snap-type:x mandatory}.day-link{min-width:88px;display:flex;flex-direction:column;gap:5px;padding:7px 3px;text-align:center;scroll-snap-align:start;font-size:10px}.day-dot{width:32px;height:32px}.lesson{padding:21px 17px;margin-bottom:15px}.time-grid{gap:5px}.time-cell{padding:10px 4px}.time-cell strong{font-size:12px}.time-cell span{font-size:10px}.concept-grid{grid-template-columns:1fr}.feedback-row{grid-template-columns:1fr}.side-panel{display:block;padding:18px}.ring{margin:13px auto}.side-heading{margin-top:18px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    @media print{body{background:#fff}.shell{max-width:none;padding:0}.topbar,.hero,.path-panel,.side-panel,.lesson-nav,.copy-btn,.toast{display:none!important}.layout{display:block}.lesson{border:0;box-shadow:none;padding:0}.task,.concept,.quiz,.interview,.output{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>15 Day <span style="color:var(--green-dark)">AI 冲刺营</span></span></div>
+      <div class="top-actions"><span class="pill">AI 产品经理 · 目标 20k</span><button class="icon-btn" id="printBtn" type="button" title="打印当前课程">打印 ↗</button></div>
+    </header>
+    <section class="hero" aria-label="学习计划介绍">
+      <p class="eyebrow">YOUR 15-DAY QUEST</p>
+      <h1>每天前进一点点，<br>向 AI 产品经理进发。</h1>
+      <p>为你的导航 Agent、海外产品和教育 AI 经历定制。用作品、投递和面试练习，把已有经验变成 20k 岗位的可信证据。</p>
+      <div class="hero-badges"><span>⏰ 每天 5 小时</span><span>📨 每天投递 30 家</span><span>🎯 第 13–15 天冲刺面试</span></div>
+      <span class="hero-art" aria-hidden="true">🚀</span>
+    </section>
+    <div class="layout">
+      <nav class="panel path-panel" aria-label="15 天学习路径"><div class="panel-title">🗺️ 学习路径</div><div id="dayList" class="day-list"></div></nav>
+      <main class="panel lesson" id="lesson" tabindex="-1"></main>
+      <aside class="panel side-panel" id="sidePanel" aria-label="学习进度"></aside>
+    </div>
+    <footer>进度仅保存在当前浏览器 · 09:00 学习包是每日学习入口，页面不会自动推送新内容</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const DAYS = [
+      {title:"找准 20k 岗位",phase:0,subtitle:"先把经历翻译成招聘方听得懂的证据。",morning:"20 份 JD 对照表 + 能力证据模板",focus:"用导航 Agent、153 项需求交付、海外 API 选型分别证明技术理解、交付和商业判断。",concepts:[["岗位匹配","拆 JD 时分出必备能力、加分项、业务场景。优先车载 AI、Agent、教育 AI 和出海产品。"],["证据表达","把「做过」改成「问题—你的决策—验证方式—结果」。数据保留范围与来源。"]],tasks:["2h：拆解 20 份上海 AI 产品经理 JD，标出共同要求和自己的对应案例。","1.5h：投递 30 家，建立岗位、薪资、联系人与流程状态表。","1.5h：录制 90 秒自我介绍，回听并删掉空泛形容词。"],output:"岗位能力矩阵、投递表、自我介绍初稿",question:"简历中最能证明 AI 产品评测能力的是？",options:["工具列表写得很长","导航 Agent 的 A–F 对照用例与归因方法","只写自己热爱 AI"],answer:1,why:"面试官更看重你如何定义问题、设计评测并验证修复。",interview:"请用 90 秒介绍自己，并说明为什么适合 20k 档 AI 产品经理。"},
+      {title:"大模型基础认知",phase:0,subtitle:"能解释能力边界，才能设计可靠产品。",morning:"LLM、RAG、工具调用与幻觉速记",focus:"把地点搜索 Agent 的检索、意图解析和输出约束拆开讲，不把检索结果归功于模型本身。",concepts:[["模型与检索","LLM 负责理解与生成；RAG 提供外部知识；工具调用让模型访问地图、数据库等实时服务。"],["常见边界","幻觉、上下文长度、时延、成本和数据权限都会影响产品方案，需要兜底流程。"]],tasks:["2h：画出导航地点搜索 Agent 的输入、检索、生成与失败兜底流程。","1.5h：投递 30 家，优先车载 AI 和 Agent 岗位。","1.5h：练答幻觉、RAG 与微调区别、上下文窗口各 3 遍。"],output:"一页技术流程图、3 题录音",question:"停车位实时价格最适合从哪里取得？",options:["只靠模型记忆","实时地图或停车 API","把提示词写得更长"],answer:1,why:"动态事实应由可信外部服务提供，再由模型解释或组织结果。",interview:"如果地点搜索 Agent 给出不存在的停车场，你如何定位和修复？"},
+      {title:"Prompt 工程",phase:0,subtitle:"让输出可控、可测、可回归。",morning:"角色、输入、约束、示例、输出格式五段模板",focus:"复用你已做过的意图结构化与边界规则，体现真实实践。",concepts:[["写清任务边界","约束包含不能猜测、缺参追问、候选来源、价格与距离单位、JSON 字段。"],["评估优于感觉","同一批用例对比提示词版本，记录成功率、错误类型、时延和成本。"]],tasks:["2h：为地点搜索写一份结构化 Prompt，并设计 10 条边界用例。","1.5h：投递 30 家，按 JD 修改简历项目关键词。","1.5h：模拟讲解重复候选、参数缺失和越界回答的处理。"],output:"Prompt V1 与 10 条用例",question:"用户没说城市时，最稳妥的处理是？",options:["随便猜一个城市","先追问或使用已授权定位","隐藏这个字段"],answer:1,why:"关键参数缺失时应追问，或使用用户已授权且可解释的上下文。",interview:"你如何证明 Prompt V2 比 V1 更好？"},
+      {title:"Agent 评测体系",phase:0,subtitle:"把「好用」变成可追踪的质量证据。",morning:"任务成功率、错误归因与回归表",focus:"简历的「回归通过率 100%」必须同时说明测试样本与适用范围。",concepts:[["三层归因","按需求、理解、结果分层，分别排查需求定义、参数解析和候选排序。"],["评测可信度","离线用例、线上日志与人工抽检互补；通过率要写分母、样本构成和回归条件。"]],tasks:["2h：把 A–F 六组对照用例整理为指标、预期、实测和归因表。","1.5h：投递 30 家，优先有 AI 评测需求的岗位。","1.5h：练答「100% 回归通过如何测得、有什么局限」。"],output:"Agent 评测案例一页纸",question:"「回归通过率 100%」最需要补充什么？",options:["更多形容词","测试用例数量、范围和判定标准","更大的标题"],answer:1,why:"没有测试范围，数字无法帮助面试官判断结果的可信度。",interview:"如果上线后完成率下降，但离线评测仍通过，你会如何排查？"},
+      {title:"AI 产品设计",phase:1,subtitle:"从用户场景走到可落地方案。",morning:"用户旅程、异常流程与人工兜底模板",focus:"选择「车载语音找停车场」作为贯穿作品集的案例。",concepts:[["场景拆解","写明用户目标、驾驶环境限制、输入方式、系统响应与完成标准。"],["风险兜底","语音误识别、定位失败、无候选、价格过期时，应有追问、重试或人工选择。"]],tasks:["2h：画出车载语音找停车场的正常流程与 4 条异常流程。","1.5h：投递 30 家，强调车机导航量产交付经历。","1.5h：限时回答「设计一个 AI 驾驶助手」并录音复盘。"],output:"用户旅程图、方案草图",question:"驾驶中展示停车候选，首先应考虑？",options:["信息越多越好","低认知负担与安全交互","复杂动效"],answer:1,why:"车载产品应优先降低驾驶场景中的操作与注意力成本。",interview:"你会如何确定停车推荐的第一版范围？"},
+      {title:"竞品分析",phase:1,subtitle:"找差异，也找未被满足的需求。",morning:"体验路径、能力、成本、生态四维矩阵",focus:"复用你比较 Polar、Garmin 和 Reddit 反馈的方法，但用可复核链接支持结论。",concepts:[["对比同一任务","用同一用户任务比较竞品，不只列功能有无；记录入口、步骤、失败点。"],["机会点筛选","综合用户价值、实现成本和业务目标，选择能验证的 1–2 个差异点。"]],tasks:["2h：对比 3 款导航或 AI 助手的停车任务路径与收费方式。","1.5h：投递 30 家，优先海外与出行产品团队。","1.5h：用 Polar/Garmin 经历练答「如何从反馈定优先级」。"],output:"竞品矩阵与 3 条机会点",question:"竞品分析最有说服力的比较单位是？",options:["同一用户任务的完整路径","首页颜色","功能数量总和"],answer:0,why:"同一任务路径能比较完成效率、错误和体验差异。",interview:"竞品都有的功能，你为什么仍可能不做？"},
+      {title:"写一份能交付的 PRD",phase:1,subtitle:"让研发、设计和测试能基于同一标准工作。",morning:"AI PRD：目标、流程、规则、接口、验收",focus:"把 6 万字规格拆成 153 项需求的交付经验融入 PRD，突出优先级和验收。",concepts:[["需求不是方案","先写目标、用户与成功标准，再写功能、流程和接口约束。"],["AI 特有条款","写清模型输入输出、超时、低置信度、人工兜底与评测样本。"]],tasks:["2h：手写「车载地点搜索 Agent」PRD 骨架与 8 条验收标准。","1.5h：投递 30 家，重点岗位附项目案例。","1.5h：模拟向研发讲解接口依赖和异常流程。"],output:"PRD V1",question:"PRD 中「效果要好」应改成？",options:["让模型更聪明","给出测试样本、指标目标和判定规则","上线后再看"],answer:1,why:"可测试的验收标准才支持跨团队交付。",interview:"研发说模型效果无法保证，你如何修改需求和验收？"},
+      {title:"数据指标体系",phase:1,subtitle:"知道产品在哪一步帮到了用户。",morning:"北极星指标、漏斗、质量与成本指标树",focus:"任务完成率不能只看最终点击；还要看到召回、选择、到达等中间环节。",concepts:[["指标分层","业务结果、任务漏斗、模型质量、成本与安全指标要分别定义。"],["埋点可复现","每个事件写触发条件、属性、去重方式和分母，避免口径漂移。"]],tasks:["2h：为地点搜索 Agent 画指标树并写 8 个埋点事件。","1.5h：投递 30 家，更新投递回复率。","1.5h：练答「上线后任务完成率下降怎么查」。"],output:"指标树、埋点清单",question:"计算搜索任务完成率时，最关键的是？",options:["先定义完成事件与有效请求分母","只看模型输出条数","只看页面访问量"],answer:0,why:"没有统一分子分母，趋势变化可能只是统计口径变化。",interview:"准确率上升但用户完成率下降，你会检查哪些环节？"},
+      {title:"商业化与 ROI",phase:1,subtitle:"把能力价值换算成业务语言。",morning:"单次任务成本与盈亏平衡估算表",focus:"可用欧洲停车 API 报价选型作为商业判断案例；未掌握的收入数字只做假设。",concepts:[["成本结构","模型调用、工具 API、人工审核、研发维护与获客成本要分别估算。"],["ROI 表达","把节省时间、转化提升或续费改善写成假设区间，标明验证方法。"]],tasks:["2h：用明确假设估算停车推荐功能的单次成本与盈亏平衡点。","1.5h：投递 30 家，优先要求商业化能力的岗位。","1.5h：练答「为何采购停车 API、如何判断报价值得」。"],output:"ROI 估算表",question:"缺少真实收入数据时应如何展示 ROI？",options:["编一个漂亮数字","列假设、区间、数据来源与验证计划","完全不讨论商业价值"],answer:1,why:"透明的假设模型比未经核实的确定数字更可信。",interview:"如果 API 报价高于预算，你有哪些替代方案？"},
+      {title:"海外与多语言 AI",phase:1,subtitle:"把多市场经验做成你的差异化优势。",morning:"多语言质量检查和市场差异清单",focus:"把 DeepSeek/Kimi 初译、五级交叉审核与机构复核写成可执行流程。",concepts:[["本地化超越翻译","支付习惯、地名、法规、单位和语言风格都可能影响任务成功率。"],["分层质检","机器初筛、交叉检查、专家复核和线上反馈适合不同风险级别。"]],tasks:["2h：整理欧洲停车服务的市场差异与多语言审核流程。","1.5h：投递 30 家出海及全球化 AI 岗位。","1.5h：英文练答项目介绍与跨团队协作各 2 遍。"],output:"海外 AI 产品案例页",question:"多语言产品只看翻译准确率是否足够？",options:["足够","不够，还要看任务完成、文化与市场适配","只看成本"],answer:1,why:"本地化的最终目标是目标市场用户能顺利完成任务。",interview:"如何在成本有限时确定哪些语种需要人工复核？"},
+      {title:"作品集：Agent 案例",phase:2,subtitle:"用一个完整案例证明你能独立推进 AI 产品。",morning:"六页案例结构与证据清单",focus:"案例按问题、决策、评测、迭代、结果、局限展开；保留你个人贡献。",concepts:[["故事线","每页只证明一个关键判断，截图、流程图和表格优于堆砌文字。"],["诚实边界","独立完成原型与评测可明确写；量产结果和线上指标只写有证据的部分。"]],tasks:["2h：把导航 Agent 整理为 6 页作品集，补上前后对照证据。","1.5h：投递 30 家，重点岗位附案例链接或 PDF。","1.5h：完成 45 分钟项目深挖模拟并复盘 45 分钟。"],output:"Agent 作品集 V1",question:"项目案例最需要突出的是？",options:["所有团队工作都写成自己做的","自己做出的关键判断及证据","尽可能多的工具名"],answer:1,why:"招聘方要判断你的独立贡献和可迁移能力。",interview:"这个 Agent 项目里最困难的产品决策是什么？"},
+      {title:"作品集：业务案例",phase:2,subtitle:"让交付、商业和教育 AI 经历形成组合拳。",morning:"业务成果表达模板与数字核验清单",focus:"将 153 项需求交付、停车 API 选型、Coze 朗读练习流各做一页。",concepts:[["案例组合","Agent 展示 AI 深度；导航交付展示协作；API 选型展示商业判断；教育 AI 展示用户价值。"],["数字口径","确认需求数量、续费率、审核成本等数字的时间范围、样本与个人贡献。"]],tasks:["2h：制作 3 张业务案例页并核对所有数字口径。","1.5h：投递 30 家，跟进 3 天前的重点岗位。","1.5h：练答跨团队冲突、需求取舍、失败复盘各 1 遍。"],output:"作品集 V2、行为题答案卡",question:"简历数字被追问时，最佳回答是？",options:["重复数字即可","解释时间范围、计算口径和自己的贡献","转移话题"],answer:1,why:"能解释口径的数字才会成为可信证据。",interview:"153 项需求里你如何做版本取舍？"},
+      {title:"模拟面试 · 技术产品",phase:2,subtitle:"从知道答案，到能在压力下清楚表达。",morning:"高频技术题、评分表和作品集检查表",focus:"今天只修最影响面试结果的 2 个薄弱点，不再无止境扩充材料。",concepts:[["回答结构","先给结论，再讲业务场景、权衡和验证；控制在 2 分钟内。"],["复盘方法","按清晰度、证据、技术边界、商业意识打分，记录原话和改进版。"]],tasks:["2h：按目标 JD 精修简历首页与作品集，并修 2 个薄弱点。","1.5h：投递 30 家，优先已有回复的相似岗位。","1.5h：做 60 分钟技术产品模拟，30 分钟复盘。"],output:"模拟评分表、作品集 V3",question:"面试答题卡住时，最好的做法是？",options:["直接编造","澄清场景，说明假设与验证路径","反复说自己不懂"],answer:1,why:"清楚呈现假设、权衡和验证能力，比猜一个结论更有价值。",interview:"请设计一个客服 Agent，并说明如何评测和控制成本。"},
+      {title:"模拟面试 · 业务案例",phase:2,subtitle:"练习面对开放题、追问与反对意见。",morning:"两道限时案例题与终版作品集清单",focus:"用你真实的海外与导航经历答题，避免套用空泛模板。",concepts:[["开放题节奏","先明确目标用户与成功指标，再做范围选择、方案、风险、验证。"],["面试反问","问团队当前 AI 产品目标、评测方式、决策权限与前三个月期望。"]],tasks:["2h：限时完成 2 道产品设计题，补齐作品集中的指标与 ROI 假设。","1.5h：投递 30 家并跟进已面试岗位。","1.5h：做 60 分钟业务与行为模拟，30 分钟复盘。"],output:"案例题答题稿、最终作品集",question:"开放产品题的第一步通常是？",options:["直接列十个功能","澄清目标用户、场景和成功标准","先画漂亮界面"],answer:1,why:"目标不清时，功能优先级与方案都无从判断。",interview:"你会如何在 6 周内验证一个海外停车 AI 助手？"},
+      {title:"终轮与谈薪",phase:2,subtitle:"把成果讲清楚，也把下一步推进清楚。",morning:"终轮问题、谈薪话术与机会优先级表",focus:"20k 是目标月薪；谈判时同时看职责、奖金、试用期和总包。",concepts:[["谈薪准备","先确认岗位级别、职责和完整薪酬结构，再给有依据的期望区间。"],["流程推进","面试后 24 小时内发送针对性补充材料，明确下一轮与决策时间。"]],tasks:["2h：整理 3 个最强项目故事、证据链接和反问清单。","1.5h：投递 30 家并跟进高意向流程。","1.5h：模拟终轮与谈薪，练习目标、底线和总包表达。"],output:"终轮话术卡、机会优先级表",question:"比较两个 offer 时，除月薪还应看？",options:["只看职位名称","职责、成长、奖金、试用期与总包","只看办公楼"],answer:1,why:"完整条件决定实际收益和长期发展空间。",interview:"你的期望薪资为什么是 20k？如果预算低一些呢？"}
+    ];
+
+    const KEY = "ai-pm-15day-progress-v1";
+    let state = {checks:{},quiz:{},notes:{},blockers:{},active:1};
+    try { const stored = JSON.parse(localStorage.getItem(KEY)); if(stored && typeof stored === "object") state = {...state,...stored}; } catch(e) {}
+    if(!Number.isInteger(state.active) || state.active < 1 || state.active > 15) state.active = 1;
+    let lastAnswer = null;
+    const phases = ["基础认知","产品实战","作品集与面试"];
+    const blockerTips = {tech:"先用导航 Agent 流程图复述模型、检索与工具调用，再做当日任务。",portfolio:"先完成一页能展示的案例，再补美化；优先写你的决策和证据。",interview:"先录 2 分钟回答并回听，删掉空话，再练追问。",apply:"先检查目标岗位是否匹配，再修改简历首页关键词；保留投递记录。"};
+    const $ = id => document.getElementById(id);
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("本机无法保存进度，请复制进度留存");}}
+    function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600);}
+    function doneCount(n){let c=0;for(let i=0;i<3;i++)if(state.checks[n+"-"+i])c++;return c;}
+    function isDone(n){return doneCount(n)===3 && !!state.quiz[n];}
+    function navigate(n){if(n<1||n>15)return;state.active=n;lastAnswer=null;save();render();$("lesson").scrollIntoView({block:"start",behavior:"smooth"});}
+    function renderPath(){
+      const nav=$("dayList");nav.innerHTML="";
+      DAYS.forEach((day,i)=>{
+        const n=i+1;
+        if(i===0||day.phase!==DAYS[i-1].phase){const label=document.createElement("div");label.className="phase-label";label.textContent="CHAPTER "+(day.phase+1)+" · "+phases[day.phase];nav.appendChild(label);}
+        const btn=document.createElement("button");btn.type="button";btn.className="day-link"+(state.active===n?" active":"")+(isDone(n)?" done":"");
+        btn.setAttribute("aria-current",state.active===n?"step":"false");
+        btn.innerHTML='<span class="day-dot">'+(isDone(n)?"✓":n)+'</span><span>Day '+n+' · '+day.title+'</span>';
+        btn.onclick=()=>navigate(n);nav.appendChild(btn);
+      });
+      const active=nav.querySelector(".active");if(active && window.innerWidth<=720)active.scrollIntoView({block:"nearest",inline:"center"});
+    }
+    function renderLesson(){
+      const n=state.active,day=DAYS[n-1],completed=doneCount(n),answered=!!state.quiz[n];
+      const phaseClass=day.phase===0?"green":day.phase===1?"orange":"";
+      const previousBlock=state.blockers[n-1];
+      const catchup=n>1&&!isDone(n-1) ? 'Day '+(n-1)+' 仍有未完成环节；今日学习时间先用 20 分钟补最关键的一项。' : "";
+      const blockHelp=previousBlock && blockerTips[previousBlock] ? blockerTips[previousBlock] : "";
+      const boost=catchup||blockHelp ? '<div class="boost">🔁 进度调整：'+catchup+(catchup&&blockHelp?" ":"")+blockHelp+'</div>' : "";
+      $("lesson").innerHTML=
+        '<div class="lesson-header"><span class="phase-chip '+phaseClass+'">✦ '+phases[day.phase]+'</span><span class="day-count">第 '+n+' / 15 天</span></div>'+
+        '<h2>'+day.title+'</h2><p class="subtitle">'+day.subtitle+'</p>'+
+        '<div class="time-grid"><div class="time-cell"><strong>2 小时</strong><span>学习与作品</span></div><div class="time-cell"><strong>1.5 小时</strong><span>投递 30 家</span></div><div class="time-cell"><strong>1.5 小时</strong><span>面试练习</span></div></div>'+
+        '<div class="morning"><strong>☀️ 09:00 学习包</strong><p>'+day.morning+'</p></div>'+boost+
+        '<section class="section"><h3><span class="section-icon">✧</span>今天要掌握</h3><div class="concept-grid">'+day.concepts.map((c,i)=>'<article class="concept"><span class="num">0'+(i+1)+' / 核心知识</span><strong>'+c[0]+'</strong><p>'+c[1]+'</p></article>').join("")+'</div><div class="focus">⭐ 重点：'+day.focus+'</div></section>'+
+        '<section class="section"><h3><span class="section-icon">✓</span>今日任务 <small style="color:#9ba6b5;font-size:12px"> '+completed+'/3</small></h3><div class="task-list">'+day.tasks.map((task,i)=>'<label class="task '+(state.checks[n+"-"+i]?"checked":"")+'"><input type="checkbox" data-task="'+i+'" '+(state.checks[n+"-"+i]?"checked":"")+'><span class="check" aria-hidden="true">✓</span><span class="task-body"><em>任务 0'+(i+1)+'</em>'+task+'</span></label>').join("")+'</div></section>'+
+        '<section class="section"><h3><span class="section-icon">◆</span>过关测验</h3><div class="quiz"><p class="quiz-question">'+day.question+'</p><div class="choices">'+day.options.map((option,i)=>'<button type="button" class="choice '+((answered&&i===day.answer)||(lastAnswer&&lastAnswer.day===n&&lastAnswer.index===i&&i===day.answer)?"correct":"")+(lastAnswer&&lastAnswer.day===n&&lastAnswer.index===i&&i!==day.answer?" wrong":"")+'" data-choice="'+i+'">'+String.fromCharCode(65+i)+'. '+option+'</button>').join("")+'</div><p class="quiz-feedback" id="quizFeedback">'+((answered||lastAnswer&&lastAnswer.day===n)?((answered?"答对了！":"再想一想。")+day.why):"选出答案，检验今天的关键概念。")+'</p></div></section>'+
+        '<section class="section"><h3><span class="section-icon">🎙</span>面试题</h3><div class="interview"><span>💬</span><div><b>请试着说出来</b><p>'+day.interview+'</p></div></div></section>'+
+        '<section class="section"><h3><span class="section-icon">📦</span>今日产出物</h3><div class="output">'+day.output+'</div></section>'+
+        '<section class="section"><h3><span class="section-icon">📝</span>学习复盘</h3><div class="feedback-row"><textarea id="notes" aria-label="记录今日完成情况和面试反馈" placeholder="写下完成情况、错题、面试反馈……"></textarea><div><select id="blocker" aria-label="选择今日卡点"><option value="">今天的主要卡点</option><option value="tech">技术理解</option><option value="portfolio">作品集制作</option><option value="interview">面试表达</option><option value="apply">投递效率</option></select><p class="small-note">明天打开页面时显示对应补强提示。复制进度发到对话中，可继续个性化更新内容。</p></div></div></section>'+
+        '<div class="lesson-nav"><button type="button" id="prevBtn" class="nav-btn" '+(n===1?"disabled":"")+'>← 上一天</button><button type="button" id="nextBtn" class="nav-btn primary" '+(n===15?"disabled":"")+'>下一天 →</button></div>';
+      $("notes").value=state.notes[n]||"";$("blocker").value=state.blockers[n]||"";
+      $("lesson").querySelectorAll("[data-task]").forEach(input=>input.onchange=()=>{state.checks[n+"-"+input.dataset.task]=input.checked;save();render();});
+      $("lesson").querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{const index=Number(btn.dataset.choice);lastAnswer={day:n,index};if(index===day.answer){state.quiz[n]=true;save();toast("答对了！获得 40 XP ✨");}render();});
+      $("notes").oninput=e=>{state.notes[n]=e.target.value;save();};
+      $("blocker").onchange=e=>{state.blockers[n]=e.target.value;save();};
+      $("prevBtn").onclick=()=>navigate(n-1);$("nextBtn").onclick=()=>navigate(n+1);
+    }
+    function renderSide(){
+      let tasks=0,quizzes=0,finished=0;
+      for(let n=1;n<=15;n++){tasks+=doneCount(n);if(state.quiz[n])quizzes++;if(isDone(n))finished++;}
+      const pct=Math.round((tasks+quizzes)/60*100),xp=tasks*20+quizzes*40;
+      $("sidePanel").innerHTML='<div class="side-top"><h3>我的冲刺进度</h3><span class="flame" aria-hidden="true">🔥</span></div><div class="ring" style="--pct:'+pct+'%"><div class="ring-inner"><strong>'+pct+'%</strong><span>总进度</span></div></div><div class="progress-caption">已经完成 '+finished+' / 15 天</div><div class="stat-pair"><span>⭐ 累计经验值</span><b>'+xp+' XP</b></div><div class="stat-pair"><span>✅ 今日任务</span><b>'+doneCount(state.active)+' / 3</b></div><div class="stat-pair"><span>📨 投递目标</span><b>30 家 / 天</b></div><div class="side-heading">你的经历优势</div><div class="strength"><span>🚗</span>车机导航 Agent 与评测</div><div class="strength"><span>🌍</span>海外产品与多语言协作</div><div class="strength"><span>📚</span>教育 AI 工作流实践</div><div class="side-heading">两周冲刺提醒</div><ol class="reminders"><li>从 Day 1 同步投递和面试，回复率偏低就调整简历首页。</li><li>结果数字讲清样本与口径；ROI 假设不要写成真实业绩。</li><li>面后 24 小时补充材料，及时推进下一轮。</li></ol><div class="side-tip">每天 09:00 打开对应学习包；进度仅存在当前设备，换设备请先复制进度。</div><button id="copyBtn" class="copy-btn" type="button">复制进度，发给我更新计划 ↗</button>';
+      $("copyBtn").onclick=copyProgress;
+    }
+    function copyProgress(){
+      const n=state.active,text="AI 产品经理 15 天计划进度\n当前 Day "+n+"："+DAYS[n-1].title+"\n已完成天数："+DAYS.filter((_,i)=>isDone(i+1)).length+"/15\n今日任务："+doneCount(n)+"/3；测验："+(state.quiz[n]?"通过":"未通过")+"\n今日卡点："+({tech:"技术理解",portfolio:"作品集制作",interview:"面试表达",apply:"投递效率"}[state.blockers[n]]||"未选择")+"\n今日复盘："+(state.notes[n]||"未填写")+"\n请根据以上进度更新明天的学习内容。";
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast("进度已复制，粘贴到对话即可"),()=>fallbackCopy(text));}else fallbackCopy(text);
+    }
+    function fallbackCopy(text){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand("copy");area.remove();toast(ok?"进度已复制，粘贴到对话即可":"复制失败，请手动复制复盘内容");}
+    function render(){renderPath();renderLesson();renderSide();}
+    $("printBtn").onclick=()=>window.print();
+    render();
+  </script>
+</body>
+</html>
