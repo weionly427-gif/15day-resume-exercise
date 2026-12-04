@@ -1,0 +1,13 @@
+{
+  "name": "ai-pm-15day-learning",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/supabase-client.js --bundle --minify --format=iife --outfile=vendor/supabase.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

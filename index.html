@@ -138,6 +138,24 @@
     .reminders{margin:0;padding-left:18px;color:#69778a;font-size:11px;font-weight:700}.reminders li{margin:7px 0}
     .side-tip{padding:12px;border-radius:13px;background:#fff8e7;color:#906b25;font-size:11px;font-weight:700;margin:17px 0}
     .copy-btn{width:100%;border:2px solid var(--green);background:#fff;color:var(--green-dark);border-radius:12px;padding:10px;font-weight:900;font-size:12px}
+    .account-btn{border:1px solid #b8e5aa;background:#f0faec;color:#397c25;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:900}
+    .account-panel{border:1px solid #dcebcf;background:#f7fcf4;border-radius:14px;padding:12px;margin-bottom:17px;font-size:12px}
+    .account-panel strong{display:block;color:#3b7c2c}.account-panel p{margin:5px 0;color:#627c5a}
+    .account-panel button{margin-top:8px;border:1px solid #a4d792;background:#fff;color:#3b7c2c;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800}
+    .auth-overlay[hidden]{display:none}.auth-overlay{position:fixed;inset:0;z-index:30;background:rgba(28,43,38,.62);display:grid;place-items:center;padding:15px}
+    .auth-card{width:min(100%,420px);max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:23px;padding:27px;box-shadow:0 25px 80px rgba(0,0,0,.2)}
+    .auth-brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900}.auth-brand .brand-mark{flex:none}
+    .auth-card>p{color:#728096;font-size:12px;margin:11px 0 19px}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:13px;background:#eef2ed;margin-bottom:18px}
+    .auth-tab{border:0;background:transparent;color:#778b75;padding:9px;border-radius:10px;font-weight:900}
+    .auth-tab.active{background:#fff;color:#347e18;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+    .auth-form label{display:block;font-size:12px;font-weight:900;margin:12px 0 5px;color:#44536a}
+    .auth-form input{width:100%;border:1px solid #d9e2dc;border-radius:11px;padding:12px;font-size:14px;background:#fff;color:var(--ink)}
+    .auth-form button[type=submit]{width:100%;border:0;background:var(--green);color:#fff;border-radius:12px;padding:12px;margin-top:18px;font-weight:900;box-shadow:0 4px 0 var(--green-dark)}
+    .auth-form button:disabled{opacity:.5;box-shadow:none;cursor:wait}
+    .auth-warning{font-size:11px;color:#9b7132;background:#fff7e8;padding:10px;border-radius:10px;margin:12px 0 0}
+    .auth-error{min-height:19px;color:#b3483b;font-size:12px;font-weight:800;margin:11px 0 0}
+    .auth-loading{text-align:center;color:#637487;font-size:13px;padding:25px 5px}
     .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#25324b;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
     .toast.show{opacity:1}
     footer{text-align:center;color:#9ba5ae;font-size:11px;margin:27px 0 0}
@@ -151,7 +169,7 @@
   <div class="shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>15 Day <span style="color:var(--green-dark)">AI 冲刺营</span></span></div>
-      <div class="top-actions"><span class="pill">AI 产品经理 · 目标 20k</span><button class="icon-btn" id="printBtn" type="button" title="打印当前课程">打印 ↗</button></div>
+      <div class="top-actions"><span class="pill">AI 产品经理 · 目标 20k</span><button class="account-btn" id="accountBtn" type="button" hidden>账号</button><button class="icon-btn" id="printBtn" type="button" title="打印当前课程">打印 ↗</button></div>
     </header>
     <section class="hero" aria-label="学习计划介绍">
       <p class="eyebrow">YOUR 15-DAY QUEST</p>
@@ -165,9 +183,35 @@
       <main class="panel lesson" id="lesson" tabindex="-1"></main>
       <aside class="panel side-panel" id="sidePanel" aria-label="学习进度"></aside>
     </div>
-    <footer>进度仅保存在当前浏览器 · 09:00 学习包是每日学习入口，页面不会自动推送新内容</footer>
+    <footer id="syncFooter">进度仅保存在当前浏览器 · 09:00 学习包是每日学习入口，页面不会自动推送新内容</footer>
+  </div>
+  <div class="auth-overlay" id="authOverlay" hidden>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="auth-brand" id="authTitle"><span class="brand-mark" aria-hidden="true">✦</span>登录后同步学习进度</div>
+      <p>电脑和手机使用同一用户名与密码，进度会保存到你的账号。</p>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="loginTab">登录</button>
+        <button type="button" class="auth-tab" id="registerTab">注册</button>
+      </div>
+      <form class="auth-form" id="authForm">
+        <label for="authUsername">用户名</label>
+        <input id="authUsername" name="username" autocomplete="username" required minlength="2" maxlength="24" placeholder="2–24 个字母、数字、汉字或下划线">
+        <label for="authPassword">密码</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="10" placeholder="至少 10 位">
+        <div id="confirmWrap" hidden>
+          <label for="authConfirm">确认密码</label>
+          <input id="authConfirm" name="confirm" type="password" autocomplete="new-password">
+        </div>
+        <p class="auth-warning" id="recoveryWarning" hidden>纯用户名账号没有找回邮箱。忘记密码后将无法自助找回，请妥善保存密码。</p>
+        <button type="submit" id="authSubmit">登录并同步</button>
+        <p class="auth-error" id="authError" role="alert"></p>
+      </form>
+      <div class="auth-loading" id="authLoading" hidden>正在读取账号进度…</div>
+    </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script>
+  <script src="./vendor/supabase.js"></script>
   <script>
     const DAYS = [
       {title:"找准 20k 岗位",phase:0,subtitle:"先把经历翻译成招聘方听得懂的证据。",morning:"2026 AI 产品岗位能力地图 + 评测闭环",focus:"目标是通用 AI 产品经理；用导航 Agent 评测、需求交付和 API 选型证明可迁移能力，并补上上线质量与成本视角。",concepts:[["岗位匹配","拆 JD 时分出必备能力、加分项、业务场景。优先 AI 应用、Agent、企业服务、教育 AI 和出海 AI 产品岗位。"],["证据表达","把「做过」改成「问题—你的决策—验证方式—结果」。数据保留范围与来源。"]],tasks:["2h：拆解 20 份 AI 产品经理 JD，标出共同要求和自己的对应案例。","1.5h：投递 30 家 AI 产品岗位，建立岗位、薪资、联系人与流程状态表。","1.5h：录制 90 秒自我介绍，回听并删掉空泛形容词。"],output:"岗位能力矩阵、投递表、自我介绍初稿",question:"简历中最能证明 AI 产品评测能力的是？",options:["工具列表写得很长","导航 Agent 的 A–F 对照用例与归因方法","只写自己热爱 AI"],answer:1,why:"面试官更看重你如何定义问题、设计评测并验证修复。",interview:"请用 90 秒介绍自己，并说明为什么适合 20k 档 AI 产品经理。"},
@@ -514,7 +558,7 @@
 };
     const KEY = "ai-pm-15day-progress-v1";
     let state = {checks:{},quiz:{},mcq:{},cloze:{},clozeInput:{},clozeTried:{},videos:{},notes:{},blockers:{},active:1};
-    try { const stored = JSON.parse(localStorage.getItem(KEY)); if(stored && typeof stored === "object") state = {...state,...stored}; } catch(e) {}
+    if(!window.AI_PM_SYNC_CONFIG?.url) try { const stored = JSON.parse(localStorage.getItem(KEY)); if(stored && typeof stored === "object") state = {...state,...stored}; } catch(e) {}
     if(!Number.isInteger(state.active) || state.active < 1 || state.active > 15) state.active = 1;
     let lastAnswer = null;
     const phases = ["基础认知","产品实战","作品集与面试"];
@@ -524,7 +568,10 @@
     const validUrl = value => {try{const url=new URL(value);return url.protocol==="https:"?url.href:"#";}catch(e){return "#";}};
     const norm = value => String(value ?? "").trim().toLowerCase().replace(/\s+/g,"");
     const detailKey = (n,i) => (FULL_LESSONS[n]?.version||"v1")+":"+n+"-"+i;
-    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("本机无法保存进度，请复制进度留存");}}
+    function save(){
+      if(window.appSync?.configured){window.appSync.onChange();return;}
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("本机无法保存进度，请复制进度留存");}
+    }
     function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600);}
     function doneCount(n){let c=0;for(let i=0;i<3;i++)if(state.checks[n+"-"+i])c++;return c;}
     function quizComplete(n){const full=FULL_LESSONS[n];return full?full.mcq.every((q,i)=>state.mcq[detailKey(n,i)]===q.answer)&&full.cloze.every((_,i)=>!!state.cloze[detailKey(n,i)]):!!state.quiz[n];}
@@ -605,7 +652,7 @@
       let tasks=0,quizzes=0,finished=0;
       for(let n=1;n<=15;n++){tasks+=doneCount(n);if(quizComplete(n))quizzes++;if(isDone(n))finished++;}
       const pct=Math.round((tasks+quizzes)/60*100),xp=tasks*20+quizzes*40;
-      $("sidePanel").innerHTML='<div class="side-top"><h3>我的冲刺进度</h3><span class="flame" aria-hidden="true">🔥</span></div><div class="ring" style="--pct:'+pct+'%"><div class="ring-inner"><strong>'+pct+'%</strong><span>总进度</span></div></div><div class="progress-caption">已经完成 '+finished+' / 15 天</div><div class="stat-pair"><span>⭐ 累计经验值</span><b>'+xp+' XP</b></div><div class="stat-pair"><span>✅ 今日任务</span><b>'+doneCount(state.active)+' / 3</b></div><div class="stat-pair"><span>📨 投递目标</span><b>30 家 / 天</b></div><div class="side-heading">你的经历优势</div><div class="strength"><span>🚗</span>车机导航 Agent 与评测</div><div class="strength"><span>🌍</span>海外产品与多语言协作</div><div class="strength"><span>📚</span>教育 AI 工作流实践</div><div class="side-heading">两周冲刺提醒</div><ol class="reminders"><li>从 Day 1 同步投递和面试，回复率偏低就调整简历首页。</li><li>结果数字讲清样本与口径；ROI 假设不要写成真实业绩。</li><li>面后 24 小时补充材料，及时推进下一轮。</li></ol><div class="side-tip">每天 09:00 打开对应学习包；进度仅存在当前设备，换设备请先复制进度。</div><button id="copyBtn" class="copy-btn" type="button">复制进度，发给我更新计划 ↗</button>';
+      $("sidePanel").innerHTML='<div id="accountPanel"></div><div class="side-top"><h3>我的冲刺进度</h3><span class="flame" aria-hidden="true">🔥</span></div><div class="ring" style="--pct:'+pct+'%"><div class="ring-inner"><strong>'+pct+'%</strong><span>总进度</span></div></div><div class="progress-caption">已经完成 '+finished+' / 15 天</div><div class="stat-pair"><span>⭐ 累计经验值</span><b>'+xp+' XP</b></div><div class="stat-pair"><span>✅ 今日任务</span><b>'+doneCount(state.active)+' / 3</b></div><div class="stat-pair"><span>📨 投递目标</span><b>30 家 / 天</b></div><div class="side-heading">你的经历优势</div><div class="strength"><span>🚗</span>车机导航 Agent 与评测</div><div class="strength"><span>🌍</span>海外产品与多语言协作</div><div class="strength"><span>📚</span>教育 AI 工作流实践</div><div class="side-heading">两周冲刺提醒</div><ol class="reminders"><li>从 Day 1 同步投递和面试，回复率偏低就调整简历首页。</li><li>结果数字讲清样本与口径；ROI 假设不要写成真实业绩。</li><li>面后 24 小时补充材料，及时推进下一轮。</li></ol><div class="side-tip">'+(window.appSync?.configured?"学习进度按账号同步；若显示待同步，请保持联网后再换设备。":"每天 09:00 打开对应学习包；进度仅存在当前设备，换设备请先复制进度。")+'</div><button id="copyBtn" class="copy-btn" type="button">复制进度，发给我更新计划 ↗</button>';
       $("copyBtn").onclick=copyProgress;
     }
     function copyProgress(){
@@ -614,9 +661,10 @@
     }
     function copyAny(text,message){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast(message),()=>fallbackCopy(text,message));}else fallbackCopy(text,message);}
     function fallbackCopy(text,message){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand("copy");area.remove();toast(ok?message:"复制失败，请手动复制内容");}
-    function render(){renderPath();renderLesson();renderSide();}
+    function render(){renderPath();renderLesson();renderSide();window.appSync?.renderAccount();}
     $("printBtn").onclick=()=>window.print();
-    render();
+    if(!window.AI_PM_SYNC_CONFIG?.url)render();
   </script>
+  <script src="./src/auth-sync.js"></script>
 </body>
 </html>
