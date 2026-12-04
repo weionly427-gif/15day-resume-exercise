@@ -8,7 +8,7 @@
   const loading = document.getElementById("authLoading");
   const form = document.getElementById("authForm");
   const submit = document.getElementById("authSubmit");
-  const fields = ["checks", "quiz", "mcq", "cloze", "clozeInput", "clozeTried", "videos", "notes", "blockers"];
+  const fields = ["checks", "quiz", "mcq", "cloze", "clozeInput", "clozeTried", "videos", "videoNotes", "notes", "blockers"];
   const empty = () => Object.fromEntries(fields.map(name => [name, {}]));
   const initial = () => ({ ...empty(), active: 1 });
   const validName = /^[\p{L}\p{N}_]{2,24}$/u;
