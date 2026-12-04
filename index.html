@@ -73,8 +73,10 @@
     .video-card{display:flex;align-items:flex-start;gap:11px;border:1px solid #dde8f5;background:#f7faff;padding:13px;border-radius:15px}
     .play-icon{flex:none;display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#deebff;color:#3868b5;font-size:16px}
     .video-info{min-width:0;flex:1}.video-info a{color:#285eae;font-weight:900;font-size:13px;text-decoration:none}.video-info a:hover{text-decoration:underline}
-    .video-info .read-link{display:inline-block;margin-top:6px;font-size:11px;color:#4a7d31}
+    .video-info .read-link{display:inline-block;margin:6px 10px 0 0;font-size:11px;color:#4a7d31}
     .video-info p{margin:4px 0 0;color:#61758d;font-size:11.5px}.video-meta{color:#8294a8;font-size:10px;font-weight:800}
+    .video-priority{display:inline-block;background:#e6f4df;color:#42832b;border-radius:999px;padding:1px 6px;margin-right:5px}.video-priority.optional{background:#eff1f6;color:#7b8898}
+    .readings{margin-top:11px;border:1px solid #e5eaf1;border-radius:13px;background:#fafcfe;padding:11px 14px;font-size:12px}.readings summary{cursor:pointer;font-weight:900}.readings ul{margin:9px 0 0;padding-left:19px}.readings li{margin:7px 0;color:#61718a}.readings a{color:#366cab;font-weight:800}
     .video-check{flex:none;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#697c93;cursor:pointer}
     .video-check input{accent-color:var(--green);width:17px;height:17px}
     .lesson-chapter{border:1px solid var(--line);border-radius:16px;padding:17px;margin:10px 0;background:#fff}
@@ -168,8 +170,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const DAYS = [
-      {title:"找准 20k 岗位",phase:0,subtitle:"先把经历翻译成招聘方听得懂的证据。",morning:"20 份 AI 产品经理 JD 对照表 + 能力证据模板",focus:"目标岗位是 AI 产品经理；导航 Agent、153 项需求交付、海外 API 选型是能力证据，不是岗位方向。",concepts:[["岗位匹配","拆 JD 时分出必备能力、加分项、业务场景。优先 AI 应用、Agent、企业服务、教育 AI 和出海 AI 产品岗位。"],["证据表达","把「做过」改成「问题—你的决策—验证方式—结果」。数据保留范围与来源。"]],tasks:["2h：拆解 20 份 AI 产品经理 JD，标出共同要求和自己的对应案例。","1.5h：投递 30 家 AI 产品岗位，建立岗位、薪资、联系人与流程状态表。","1.5h：录制 90 秒自我介绍，回听并删掉空泛形容词。"],output:"岗位能力矩阵、投递表、自我介绍初稿",question:"简历中最能证明 AI 产品评测能力的是？",options:["工具列表写得很长","导航 Agent 的 A–F 对照用例与归因方法","只写自己热爱 AI"],answer:1,why:"面试官更看重你如何定义问题、设计评测并验证修复。",interview:"请用 90 秒介绍自己，并说明为什么适合 20k 档 AI 产品经理。"},
-      {title:"大模型基础认知",phase:0,subtitle:"能解释能力边界，才能设计可靠产品。",morning:"LLM、RAG、工具调用与幻觉速记",focus:"用导航 Agent 作为案例说明检索、意图解析与输出约束，再迁移到客服或知识助手。",concepts:[["模型与检索","LLM 负责理解与生成；RAG 提供外部知识；工具调用让模型访问地图、数据库等实时服务。"],["常见边界","幻觉、上下文长度、时延、成本和数据权限都会影响产品方案，需要兜底流程。"]],tasks:["2h：画出 AI 客服知识助手的输入、检索、生成与失败兜底流程。","1.5h：投递 30 家 AI 应用、Agent 与企业服务产品岗位。","1.5h：练答幻觉、RAG 与微调区别、上下文窗口各 3 遍。"],output:"一页技术流程图、3 题录音",question:"客服政策实时变化时，答案最适合从哪里取得？",options:["只靠模型记忆","经授权的最新知识库","把提示词写得更长"],answer:1,why:"动态事实应由可信外部知识源提供，再由模型组织结果。",interview:"如果客服 Agent 引用了过期政策，你如何定位和修复？"},
+      {title:"找准 20k 岗位",phase:0,subtitle:"先把经历翻译成招聘方听得懂的证据。",morning:"2026 AI 产品岗位能力地图 + 评测闭环",focus:"目标是通用 AI 产品经理；用导航 Agent 评测、需求交付和 API 选型证明可迁移能力，并补上上线质量与成本视角。",concepts:[["岗位匹配","拆 JD 时分出必备能力、加分项、业务场景。优先 AI 应用、Agent、企业服务、教育 AI 和出海 AI 产品岗位。"],["证据表达","把「做过」改成「问题—你的决策—验证方式—结果」。数据保留范围与来源。"]],tasks:["2h：拆解 20 份 AI 产品经理 JD，标出共同要求和自己的对应案例。","1.5h：投递 30 家 AI 产品岗位，建立岗位、薪资、联系人与流程状态表。","1.5h：录制 90 秒自我介绍，回听并删掉空泛形容词。"],output:"岗位能力矩阵、投递表、自我介绍初稿",question:"简历中最能证明 AI 产品评测能力的是？",options:["工具列表写得很长","导航 Agent 的 A–F 对照用例与归因方法","只写自己热爱 AI"],answer:1,why:"面试官更看重你如何定义问题、设计评测并验证修复。",interview:"请用 90 秒介绍自己，并说明为什么适合 20k 档 AI 产品经理。"},
+      {title:"大模型基础认知",phase:0,subtitle:"能解释能力边界，才能设计可靠产品。",morning:"模型能力选型、Agent/RAG、上下文工程与评测",focus:"先按任务确定质量、时延、成本和权限门槛，再决定模型、RAG、工具与 Agent；导航项目只作迁移案例。",concepts:[["任务驱动选型","对话、推理、多模态与结构化输出适合不同任务，先用代表性样本评测。"],["Agent 与上下文","RAG 提供知识依据，工具提供实时事实；上下文、权限、时延与每成功任务成本一起设计。"]],tasks:["2h：画出 AI 客服知识助手的输入、检索、生成与失败兜底流程。","1.5h：投递 30 家 AI 应用、Agent 与企业服务产品岗位。","1.5h：练答幻觉、RAG 与微调区别、上下文窗口各 3 遍。"],output:"一页技术流程图、3 题录音",question:"客服政策实时变化时，答案最适合从哪里取得？",options:["只靠模型记忆","经授权的最新知识库","把提示词写得更长"],answer:1,why:"动态事实应由可信外部知识源提供，再由模型组织结果。",interview:"如果客服 Agent 引用了过期政策，你如何定位和修复？"},
       {title:"Prompt 工程",phase:0,subtitle:"让输出可控、可测、可回归。",morning:"角色、输入、约束、示例、输出格式五段模板",focus:"复用你已做过的意图结构化与边界规则，体现真实实践。",concepts:[["写清任务边界","约束包含不能猜测、缺参追问、候选来源、价格与距离单位、JSON 字段。"],["评估优于感觉","同一批用例对比提示词版本，记录成功率、错误类型、时延和成本。"]],tasks:["2h：为地点搜索写一份结构化 Prompt，并设计 10 条边界用例。","1.5h：投递 30 家，按 JD 修改简历项目关键词。","1.5h：模拟讲解重复候选、参数缺失和越界回答的处理。"],output:"Prompt V1 与 10 条用例",question:"用户没说城市时，最稳妥的处理是？",options:["随便猜一个城市","先追问或使用已授权定位","隐藏这个字段"],answer:1,why:"关键参数缺失时应追问，或使用用户已授权且可解释的上下文。",interview:"你如何证明 Prompt V2 比 V1 更好？"},
       {title:"Agent 评测体系",phase:0,subtitle:"把「好用」变成可追踪的质量证据。",morning:"任务成功率、错误归因与回归表",focus:"简历的「回归通过率 100%」必须同时说明测试样本与适用范围。",concepts:[["三层归因","按需求、理解、结果分层，分别排查需求定义、参数解析和候选排序。"],["评测可信度","离线用例、线上日志与人工抽检互补；通过率要写分母、样本构成和回归条件。"]],tasks:["2h：把 A–F 六组对照用例整理为指标、预期、实测和归因表。","1.5h：投递 30 家，优先有 AI 评测需求的岗位。","1.5h：练答「100% 回归通过如何测得、有什么局限」。"],output:"Agent 评测案例一页纸",question:"「回归通过率 100%」最需要补充什么？",options:["更多形容词","测试用例数量、范围和判定标准","更大的标题"],answer:1,why:"没有测试范围，数字无法帮助面试官判断结果的可信度。",interview:"如果上线后完成率下降，但离线评测仍通过，你会如何排查？"},
       {title:"AI 产品设计",phase:1,subtitle:"从用户场景走到可落地方案。",morning:"用户旅程、异常流程与人工兜底模板",focus:"选择「车载语音找停车场」作为贯穿作品集的案例。",concepts:[["场景拆解","写明用户目标、驾驶环境限制、输入方式、系统响应与完成标准。"],["风险兜底","语音误识别、定位失败、无候选、价格过期时，应有追问、重试或人工选择。"]],tasks:["2h：画出车载语音找停车场的正常流程与 4 条异常流程。","1.5h：投递 30 家，强调车机导航量产交付经历。","1.5h：限时回答「设计一个 AI 驾驶助手」并录音复盘。"],output:"用户旅程图、方案草图",question:"驾驶中展示停车候选，首先应考虑？",options:["信息越多越好","低认知负担与安全交互","复杂动效"],answer:1,why:"车载产品应优先降低驾驶场景中的操作与注意力成本。",interview:"你会如何确定停车推荐的第一版范围？"},
@@ -190,127 +192,146 @@
     "day": 1,
     "sections": [
       {
-        "heading": "先筛岗位，再决定要补什么",
-        "body": "20k 档 AI 产品经理的 JD 名称相同，工作却可能完全不同。先看用户与业务：面向个人的 AI 应用重体验、留存；企业服务重工作流、权限、交付；Agent 岗重工具调用、评测与可靠性。把 20 份 JD 按这三类归组，再给每份标记必备条件、加分条件和业务场景。优先投递你能够拿出证据的 AI 应用、Agent、企业服务、教育 AI 和出海 AI 岗位。车机导航只是你已有项目的来源，不应把目标岗位局限在车载领域。"
+        "heading": "先看岗位要交付什么，而不是只看「AI」头衔",
+        "body": "同叫 AI 产品经理，任务可能分别是面向个人的 AI 应用、企业知识与工作流、Agent 产品、平台能力或垂直行业解决方案。筛 JD 时先找四项信息：谁是用户、用户要完成什么任务、上线后用什么指标判断成功、产品经理负责从发现问题到交付的哪一段。再看模型、Prompt、RAG、工具调用等是否是手段，而非岗位的全部目标。20k 是你的薪资目标，不应拿它替代岗位匹配；优先选择愿意让你负责用户场景、评测和迭代的通用 AI 产品岗位。"
       },
       {
-        "heading": "把经历变成可迁移的能力证据",
-        "body": "招聘方要判断你是否能把 AI 能力做成产品。写经历时按「场景问题→我的判断→如何验证→结果与边界」展开：导航地点搜索 Agent 可证明你会拆场景、定规则、设计 A–F 对照用例并做三层归因；153 项需求的交付可证明复杂需求拆解和协同；停车 API 选型可证明供应商比较；Coze 朗读流可证明教育 AI 工作流设计。不要把项目场景等同于求职方向，也不要把团队成果、未上线指标或示例数字写成自己的真实业绩。"
+        "heading": "把现有经历映射为可迁移能力",
+        "body": "你做过的地点搜索 Agent 属于导航场景，但可证明更通用的能力：拆多轮意图、定义规则、设计 A–F 对照用例、按需求—理解—结果归因并回归。153 项需求拆解可证明复杂交付，欧洲停车 API 比较可证明外部能力选型，Coze 朗读流可证明教育场景的 AI 工作流设计。写简历和面试故事时使用「业务问题—我的判断与动作—验证方法—已知结果—适用边界」。只用简历中可核实的数字；样本、分母、参与范围不明时先补证据，不能把团队成果或模拟效果说成自己的线上业绩。"
       },
       {
-        "heading": "30 家投递如何兼顾速度与质量",
-        "body": "90 分钟内投 30 家，需要先筛掉不匹配岗位，再用两档处理：10 家重点岗位按 JD 改简历首页与项目顺序，20 家合格岗位使用对应版本快投。每家记录公司、岗位、薪资、渠道、匹配证据、投递时间和下一步日期。不要向完全无关岗位机械投递；若发现回复率持续偏低，优先检查岗位级别、薪资范围和简历前三行，而不是单纯增加数量。投递与学习并行，从 Day 1 就积累真实面试反馈。"
+        "heading": "现代 AI 产品经理需要设计评测闭环",
+        "body": "一个 AI 功能不应止于做出 Demo。先确定不用 AI 时的基线与目标任务，再把真实用户请求按正常、模糊、越权、失败等场景分层，形成可复用的评测集。原型阶段同时看任务完成、事实可靠性、时延、成本、人工接管率和用户信任；上线后用日志与抽检检查分布变化，针对错误类型改规则、检索、工具或交互。产品经理不必独自训练模型，却应能说清质量门槛、失败兜底和跨团队验收。你已有 Agent 评测经验，Day 1 就要把它变成面试可展示的一页证据。"
+      },
+      {
+        "heading": "90 分钟投 30 家，仍要留下反馈数据",
+        "body": "将候选岗位分成重点 10 家与匹配合格 20 家：重点岗位调整简历首页定位语和项目顺序；其余使用对应 AI 产品版本快投。每条记录公司、业务、岗位级别、薪资、渠道、投递时间、简历版本、匹配证据、下一步日期。不要为凑数投明显不符的纯算法或高阶管理岗。按岗位类型观察回复率，而不是只看总投递数；若某类岗位持续没有回应，先检查能力证据与 JD 用词是否对齐，再决定是否调整目标。投递从第一天开始，面试反馈反过来更新课程练习。"
       }
     ],
     "example": {
-      "title": "把导航项目投向通用 Agent 岗",
-      "scenario": "示例 JD 要求：能设计多轮任务、定义 AI 质量指标、协同研发交付；行业不限。以下是对真实简历事实的改写示例，非新增业绩。",
-      "artifact": "岗位要求｜对应证据｜简历表达\n多轮任务设计｜地点搜索 Agent 的意图结构化与四类规则｜「拆解用户查找地点的多轮意图，定义参数补齐和候选约束」\nAI 质量评测｜A–F 六组对照用例与三层归因｜「构建覆盖距离、价格、评分等场景的对照用例，按需求—理解—结果定位偏差」\n复杂交付｜153 项需求、双平台协同｜「拆解规格并推动双平台按节点验收」\n仍需补证据｜线上使用率、模型调用成本、实际收入｜不写未核实数字，面试中说明验证计划",
-      "rationale": "同一个项目可以证明多种通用 AI 产品能力；只改变证据的组织方式，不改变事实。"
+      "title": "把导航 Agent 经验用于企业 AI 应用岗位",
+      "scenario": "以下 JD 是教学示例：企业知识助手产品经理负责用户问题梳理、知识检索、质量评测、研发协作与效果复盘。行业经历不能伪装，但方法可以迁移。",
+      "artifact": "JD 要求｜已有证据｜可写在简历的表达｜仍需验证\nAI 场景拆解｜地点搜索 Agent 的意图结构化与规则｜拆解多轮查询并定义参数补齐与候选约束｜企业知识场景待补实操\n质量评测｜A–F 对照用例、三层归因｜设计分层用例，按需求—理解—结果定位输出偏差｜写明样本范围与通过标准\n跨团队交付｜153 项需求、双平台协同｜拆解复杂规格并推动版本验收｜说明本人负责环节\n商业判断｜停车 API 报价比较｜比较外部能力、成本与集成条件｜收入与 ROI 不填未核实数字",
+      "rationale": "这张表把真实项目转成岗位需要的证据，也明示缺口。面试官可据此判断你的方法能否迁移，而不会误以为你做过企业知识助手的真实上线项目。"
     },
     "exercise": [
-      "第 0–30 分钟：按学习目标观看两段视频的相关片段，记录「目标用户、信任、反馈、上线迭代」四个关键词。",
-      "第 30–70 分钟：快速浏览 20 份目标薪资接近 20k 的 AI 产品经理 JD，每份约 2 分钟；筛掉纯算法和明显超出经验的管理岗，保留链接。",
-      "第 70–90 分钟：把 JD 归入 AI 应用、Agent、企业服务、教育 AI 或出海 AI，统计最常见的五项能力。",
-      "第 90–110 分钟：为五项能力各写一条真实项目证据；证据不足处标为待补，不编造业绩。",
-      "第 110–120 分钟：选一份重点 JD，改写简历首页定位语。90 秒自我介绍留到今天的面试练习时段。"
+      "第 0–30 分钟：看两段主修视频的相关片段，分别记下「何时需要 Agent」与「上线后看什么指标」。",
+      "第 30–50 分钟：精读四节正文与教学案例，圈出你已有的三项证据和仍需补的一项能力。",
+      "第 50–90 分钟：快速浏览 20 份通用 AI 产品经理 JD，每份约 2 分钟；记录用户任务、业务目标、岗位级别及必备能力。",
+      "第 90–105 分钟：按 AI 应用、Agent、企业服务、教育 AI、出海 AI 分组，统计最常出现的五项能力。",
+      "第 105–120 分钟：为出现最多的三项能力各配一条真实经历，证据不足就标注缺口；简历定制留在投递时段。"
     ],
-    "template": "目标岗位：________（公司／职位／薪资／链接）\n用户与业务场景：________\n必备能力 1／2／3：________\n我已有的证据（项目、我的动作、验证、结果）：________\n缺口及 7 天补法：________\n简历首页定位语：________\n投递日期／渠道／跟进日期：________",
+    "template": "目标岗位：________（公司／职位／薪资／链接）\n用户与核心任务：________\n业务成功指标：________\n必备能力 1／2／3：________\n我的证据（项目／本人判断与动作／验证／结果及边界）：________\n缺口及可在 7 天内补的作品：________\n简历首页定位语：________\n投递版本／日期／渠道／跟进日期：________",
     "checks": [
       {
-        "question": "同一导航 Agent 项目投企业服务 AI 岗时，应强调什么？",
-        "answer": "强调可迁移的场景拆解、工作流规则、评测归因和交付方法，并说明如何迁移到企业任务；不必假装做过该行业的真实客户项目。"
+        "question": "为何不能把导航 Agent 项目直接写成企业客服 Agent 项目？",
+        "answer": "项目事实和业务领域不可改写。应说明在导航项目里做过的意图拆解、工具协作、评测归因如何迁移到客服场景，并单独标出尚未验证的企业场景能力。"
       },
       {
-        "question": "简历里写「回归通过率 100%」之前要确认什么？",
-        "answer": "确认分母、样本范围、通过标准、回归条件和个人贡献；否则应写清是特定测试集的结果，避免暗示线上所有场景都达标。"
+        "question": "面试官追问「回归通过率 100%」，需要补充哪些口径？",
+        "answer": "说明测试集样本数量与分层、通过标准、回归时间和环境、本人负责的动作，以及结论仅适用于该测试范围；不要暗示所有线上请求都无错误。"
       }
     ],
-    "interviewAnswer": "我过去做过 AI 应用和复杂产品交付。以地点搜索 Agent 为例，我从用户意图入手定义结构化规则，用 A–F 六组对照用例覆盖不同候选场景，再按需求、理解、结果三层定位偏差并做回归。这个方法可以迁移到客服、知识库或办公助手等 Agent 产品：先确定任务完成标准，再设计评测和兜底。另一个优势是跨团队交付，我曾拆解 153 项需求并推动双平台协同。现在我希望在 AI 产品经理岗位中把场景、质量和业务指标连接起来；具体业务领域我会从用户任务和数据重新学习。",
+    "interviewAnswer": "我正在寻找能对用户任务和 AI 产品质量负责的产品经理岗位。过去在地点搜索 Agent 中，我拆解多轮意图与规则，构建 A–F 对照用例，并按需求、理解、结果三层定位偏差；这些方法可以迁移到企业知识助手、客服或教育 AI，而导航只是我实践过的场景。我也有复杂需求交付和外部 API 比较经验。进入新业务后，我会先定义基线与任务成功标准，再和研发建立评测集、兜底规则及成本指标，依据真实反馈迭代。我会清楚区分已验证结果与仍需实验的假设。",
     "mcq": [
       {
-        "question": "筛选一份 AI 产品经理 JD 时，最先应判断什么？",
+        "question": "判断一份 AI 产品经理 JD 是否适合投递，最先看什么？",
         "options": [
-          "职位名称是否写着 AI",
-          "目标用户、业务场景和必备能力是否匹配",
-          "办公楼是否离家近"
+          "标题中是否有 AI 两个字",
+          "用户任务、业务目标、负责范围与自己的证据是否匹配",
+          "公司是否使用某个热门模型"
         ],
         "answer": 1,
-        "explanation": "岗位名称不足以判断实际工作；先看服务对象、业务目标和能力要求。"
+        "explanation": "岗位名称与模型品牌不足以说明实际工作；先确认用户任务、成功标准和你能负责的部分。"
       },
       {
-        "question": "把车载 Agent 经历投向通用 Agent 岗，正确做法是？",
+        "question": "把导航 Agent 经验投向企业 AI 产品岗，哪种表达可信？",
         "options": [
-          "声称自己做过客服 Agent",
-          "突出意图拆解、工具协同和评测归因等可迁移方法",
-          "删除所有 AI 项目"
+          "声称已经上线企业知识助手",
+          "说明意图拆解、工具协同与评测方法，并标出尚未做过的企业场景",
+          "只列出模型和工具名"
         ],
         "answer": 1,
-        "explanation": "证据可以迁移，但真实项目领域不能改写成没有做过的经历。"
+        "explanation": "可迁移的是方法与证据，不能改变项目的真实业务背景。"
       },
       {
-        "question": "投递回复率连续偏低时，优先检查哪一项？",
+        "question": "AI 功能 Demo 能回答问题，但还不能证明什么？",
         "options": [
-          "简历首页与岗位匹配度、岗位级别和薪资范围",
-          "简历文件名的颜色",
-          "是否把投递量翻倍"
+          "在真实任务分布中可靠且成本可接受",
+          "页面上有输入框",
+          "模型能够生成文字"
         ],
         "answer": 0,
-        "explanation": "先诊断匹配与表达问题，再决定是否调整投递量。"
+        "explanation": "还需基线、分层评测、失败兜底、成本与上线监控，才能判断产品是否可交付。"
       }
     ],
     "cloze": [
       {
-        "sentence": "把经历写成可信证据，可使用「场景问题→我的判断→验证方式→____」结构。",
-        "answer": "结果与边界",
+        "sentence": "一个 AI 产品的第一步应定义用户任务与可验证的 ____，而不是先选模型品牌。",
+        "answer": "成功指标",
         "accepted": [
-          "结果",
-          "结果和边界"
+          "成功标准",
+          "目标指标"
         ],
-        "explanation": "结果体现价值，边界避免把有限样本说成普遍结论。"
+        "explanation": "成功指标决定方案、评测与上线门槛。"
       },
       {
-        "sentence": "90 分钟投 30 家时，可将其中 ____ 家设为需要针对 JD 调整简历的重点岗位。",
-        "answer": "10",
+        "sentence": "正常、模糊、越权和失败场景组成可复用的 ____，可用于版本前后比较。",
+        "answer": "评测集",
         "accepted": [
-          "十",
-          "10家",
-          "十家"
+          "测试集",
+          "评估集"
         ],
-        "explanation": "重点岗位做定制，其余合格岗位使用对应版本快投。"
+        "explanation": "分层评测集帮助定位质量变化，而不是只看几条演示样例。"
       },
       {
-        "sentence": "导航 Agent 项目在求职中是可迁移能力的 ____，而不是岗位行业限制。",
+        "sentence": "导航 Agent 是求职中的项目 ____，并非必须投递车载岗位的理由。",
         "answer": "证据",
         "accepted": [
-          "项目证据",
-          "证明"
+          "能力证据",
+          "项目证据"
         ],
-        "explanation": "用真实项目证明方法，而不是把目标职位限制在车载行业。"
+        "explanation": "真实经历用于证明可迁移的产品方法。"
       }
     ],
     "schedule": [
       30,
-      25,
-      15,
-      50
+      20,
+      10,
+      60
     ],
+    "version": "2026-12-04-r2",
+    "verifiedAt": "2026-12-04",
     "videos": [
       {
-        "title": "AI 应用用户体验：需求、信任与反馈",
-        "url": "https://youtu.be/VKbCejSICA8",
-        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/12-designing-ux-for-ai-applications/README.md",
-        "source": "微软 Generative AI for Beginners",
+        "title": "AI Agent 的定义与适用场景",
+        "url": "https://youtu.be/3zgm60bXmQk",
+        "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/01-intro-to-ai-agents/README.md",
+        "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/01-intro-to-ai-agents/README.md",
+        "source": "微软 AI Agents for Beginners",
+        "priority": "主修",
         "minutes": 15,
-        "goal": "记录 AI 产品经理需要判断的用户目标、可信度、透明度和反馈机制；把它们转成 JD 能力关键词。"
+        "goal": "用通用 AI 产品视角回答：何时需要 Agent，何时普通问答或固定流程更合适。",
+        "updated": "2026-07-15"
       },
       {
-        "title": "生成式 AI 应用全生命周期",
-        "url": "https://youtu.be/ewtQY_RJrzs",
-        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/14-the-generative-ai-application-lifecycle/README.md",
-        "source": "微软 Generative AI for Beginners",
+        "title": "AI Agent 上线后的评测与运营",
+        "url": "https://youtu.be/l4TP6IyJxmQ",
+        "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/10-ai-agents-production/README.md",
+        "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md",
+        "source": "微软 AI Agents for Beginners",
+        "priority": "主修",
         "minutes": 15,
-        "goal": "记录目标定义、上线、监控、评测与迭代五个环节；逐项对应自己的项目证据。"
+        "goal": "记录任务成功率、时延、成本、错误与用户反馈；把项目经历变成 AI 产品经理岗位证据。",
+        "updated": "2026-10-21"
+      }
+    ],
+    "readings": [
+      {
+        "title": "OpenAI Agents SDK: Agents",
+        "url": "https://github.com/openai/openai-agents-python/blob/main/docs/agents.md",
+        "updated": "2026-12-01",
+        "use": "认识模型、工具、指令与工作流的产品边界"
       }
     ]
   },
@@ -318,135 +339,175 @@
     "day": 2,
     "sections": [
       {
-        "heading": "模型会生成文字，但不自动知道事实",
-        "body": "大语言模型根据已有上下文预测后续 token，擅长理解、改写、归纳与生成；它本身不是实时数据库。token 是模型处理文本的计量单位，不等于汉字或单词；上下文窗口限制单次请求可处理的输入与输出总量。长对话、检索材料和工具返回都占窗口，并增加费用与时延。作为产品经理，你要决定哪些内容必须传给模型、哪些可以摘要或删去，以及用户问到未知事实时如何表达不确定，而不是只把提示词写长。"
+        "heading": "按任务选能力，不存在一种模型包办所有场景",
+        "body": "现代 AI 产品可能同时需要通用对话、需要更多推理步骤的复杂任务、语音或图像等多模态输入，以及稳定的结构化输出。模型选型先写任务与质量门槛，再用同一批样本比较事实正确性、指令遵循、工具调用成功率、响应时延和每次成功任务成本。推理能力更强的方案未必适合简单高频任务，语音或图像能力也必须通过真实用户场景验证。产品经理不需要追逐每个新名字，应把能力路由、失败回退和评测口径写清；具体价格、上下文长度、地区可用性以选用时的官方文档为准。"
       },
       {
-        "heading": "RAG 和工具调用解决不同问题",
-        "body": "RAG 通常先从已授权的文档或知识库检索相关片段，再把片段连同用户问题交给模型生成带依据的回答，适合客服知识库、内部问答等内容相对稳定的任务。工具调用让系统按结构化参数调用外部服务，再把结果交给模型或界面，适合实时价格、订单状态、地图地点等动态任务。两者都不能保证绝对正确：检索可能召回错文档，工具可能超时或返回旧数据。导航 Agent 接高德检索是工具调用场景，也可迁移到客服查订单或办公助手查日程。"
+        "heading": "把 RAG、工具调用与 Agent 区分清楚",
+        "body": "大模型擅长理解和组织回答，但它不是实时业务数据库。RAG 从用户有权限访问的文档中检索相关内容，帮助回答退款政策或内部知识问题；检索可用关键词、向量或混合方式，返回的片段仍需核对来源和版本。工具调用让应用按校验过的参数访问订单、地图或日程等系统，获取实时状态，或执行经授权的动作。Agent 是围绕任务目标选择、编排并检查这些步骤的工作流；它需要步骤上限、超时、权限边界和必要的人类确认。你的导航 Agent 是一类工具协作案例，面试时可迁移到客服或办公助手，但不能把两者混成同一项目经历。"
       },
       {
-        "heading": "可靠性需要产品层面的设计",
-        "body": "幻觉是输出看似合理但缺少可靠依据，不能仅靠一句「不要编造」解决。应设置来源引用、参数校验、低置信度追问、失败兜底与人工升级，并在评测中记录错误类型。成本要算输入输出 token、检索或 API 调用及人工复核；时延要算模型、检索、工具和网络各段，必要时先给用户进度反馈。隐私上只传完成任务所需的数据，明确权限、脱敏、保存期限和供应商处理边界。产品方案应同时定义质量、成本、速度和风险指标。"
+        "heading": "上下文工程、速度和成本共同决定体验",
+        "body": "token 是模型处理文本的计量单位，不等于一个汉字或一个单词；用户输入、历史对话、检索片段、工具结果与模型输出都会占用上下文。上下文工程要决定在每一步提供哪些可信信息、以何种结构呈现、何时摘要或丢弃。长上下文不是把所有资料无限塞进去的理由：无关或过期材料可能增加费用、时延并干扰答案。可先筛来源、按任务保留必要上下文，支持时再考虑缓存。测量时同时看 P50 与 P95 响应时间、输入输出和工具成本，以及每次成功任务成本；只压低单次 token 费用却让任务失败，业务总成本可能更高。"
+      },
+      {
+        "heading": "质量、安全与隐私是产品规则",
+        "body": "幻觉、错误检索、工具超时、越权访问和提示词注入属于不同失败类型，应分别设计测试与兜底。知识库必须继承文档权限，订单工具要先鉴权，只传完成任务所需的字段；外部内容不能直接改写系统规则。对模型答案可要求引用来源与时间，对高风险写操作设置用户确认，对低置信度或无依据的请求提供追问或人工接管。评测集要覆盖正常、边界、对抗和隐私场景，并记录每类错误与修复后的回归结果。模型能力再新，也不能代替这套产品验证。"
       }
     ],
     "example": {
-      "title": "从停车查询迁移到企业客服",
-      "scenario": "用户问「附近还有价格低于 20 元的停车场吗？」与「我的订单为什么还没发货？」都需要模型理解意图，但实时事实来自不同工具。以下为方案示意，不是已上线效果。",
-      "artifact": "输入：用户问题＋已授权的位置或订单身份\n步骤 1：模型提取意图与必要参数；缺少位置／订单号则追问\n步骤 2A（停车）：调用地图或停车 API，返回候选、更新时间、价格单位\n步骤 2B（客服）：调用有权限的订单系统；另用 RAG 检索配送政策\n步骤 3：校验返回值，只根据工具事实回答；政策回答附来源\n步骤 4：超时或无结果时说明原因并提供重试或人工入口\n指标：任务完成率、事实错误率、P95 时延、单次成本",
-      "rationale": "模型负责理解与表达；知识库提供政策依据；工具提供实时业务状态；产品规则负责权限、校验与兜底。"
+      "title": "设计一个企业客服知识与订单助手",
+      "scenario": "用户可能问「退款条件是什么」或「我的订单何时到」。以下是产品设计示例，不代表你已参与该产品上线；用于把现有 Agent 方法迁移到通用 AI 岗位。",
+      "artifact": "任务路由：政策问题→检索有权限的最新知识库并附出处；订单问题→完成身份校验后调用订单工具；混合问题→先查订单，再引用政策解释\n模型选择：普通问答先用满足质量门槛的低时延方案；复杂多步例外再测试更强推理方案；需要图片凭证时另测多模态输入\n失败规则：缺订单身份先追问；检索无来源不编造；工具超时说明状态并提供重试或人工入口；写操作须用户确认\n评测样本：正常政策、版本冲突、无权限文档、过期订单、工具超时、提示词注入各一组\n验收指标：任务完成率、事实错误率、越权率、P95 时延、每成功任务成本；目标值先通过基线实验确定",
+      "rationale": "模型负责理解、路由与表达；RAG 提供可核对的知识依据；工具提供动态事实；Agent 工作流负责编排与检查；产品规则管权限、成本和失败体验。"
     },
     "exercise": [
-      "第 0–50 分钟：按卡片目标观看大模型、语义搜索与工具调用视频的相关片段；每段写一句与 AI 产品决策的关系。",
-      "第 50–75 分钟：选「客服查订单」，画出用户输入、意图提取、知识库／工具、回答、失败兜底五步流程。",
-      "第 75–100 分钟：写出参数缺失、检索为空、工具超时、过期数据、权限不足和模型编造六种失败处理规则。",
-      "第 100–110 分钟：为流程定义任务成功率、事实错误率、P95 时延和单次成本，不填无来源的目标数。",
-      "第 110–120 分钟：用两分钟口头解释 RAG 与工具调用的区别；正式录音练习放在今天的面试练习时段。"
+      "第 0–35 分钟：按今日新视频的学习目标观看相关片段，记录通用、推理、多模态能力各适合的一项真实任务。",
+      "第 35–65 分钟：精读正文并制作一张对照表，分别写出 RAG、工具调用和 Agent 的输入、输出、适用场景与失败风险。",
+      "第 65–85 分钟：拆解客服知识与订单助手示例，标出每步由模型、知识库、工具还是产品规则负责。",
+      "第 85–110 分钟：画出一页流程，加入参数缺失、检索错误、工具超时、越权和提示词注入五类兜底。",
+      "第 110–120 分钟：写下任务完成率、事实错误率、P95 时延与每成功任务成本的定义；具体目标值留给基线评测。"
     ],
-    "template": "用户任务：________\n模型负责：意图理解／参数提取／回答组织中的________\n知识来源（RAG，可选）：________；文档权限与引用方式：________\n实时工具（可选）：________；必要参数：________；超时与失败规则：________\n不确定时的回答或人工兜底：________\n质量指标：________；P95 时延：________；单次成本构成：________\n隐私边界与数据保留：________",
+    "template": "用户任务与成功标准：________\n输入形态：文本／语音／图片中的________\n模型能力与选型样本：________\nRAG（如需）：知识源／检索方式／版本与权限／引用方式________\n工具（如需）：系统／参数校验／鉴权／超时规则________\nAgent 步骤：选择／执行／检查／停止条件________\n失败与人工兜底：________\n评测集：正常／边界／对抗／隐私用例________\n质量、P95 时延、每成功任务成本：________\n未验证假设：________",
     "checks": [
       {
-        "question": "客服机器人回答退款政策和查询某位用户当前订单，分别更适合什么？",
-        "answer": "退款政策可从已授权知识库检索，再由模型引用生成，即 RAG；当前订单应通过鉴权后的订单系统工具调用获取。两者可以组合。"
+        "question": "退款政策和某个用户实时订单状态，分别该从哪里取事实？",
+        "answer": "退款政策可从有权限且标注版本的知识库检索并引用，当前订单要经过用户鉴权调用订单系统工具。若同一回答同时需要两者，可组合 RAG 与工具调用。"
       },
       {
-        "question": "为什么把更多材料塞进上下文，不一定让答案更可靠？",
-        "answer": "材料会占用 token 窗口、增加费用与时延；无关或过期内容还会干扰模型。需要筛选来源、控制权限、标注时间并做结果校验。"
+        "question": "为什么推理更强的模型不一定是所有任务的默认选择？",
+        "answer": "不同任务对质量、速度和成本的门槛不同。应先用代表性样本比较任务完成率、可靠性、P95 时延与每成功任务成本，再决定是否仅将复杂请求路由到更强方案。"
       }
     ],
-    "interviewAnswer": "我会先区分模型生成和事实来源。模型适合解析用户意图、组织回答，但停车价格或订单状态是动态数据，应由有权限的 API 提供；企业政策则可以通过 RAG 检索已审核文档，并在回答中给出来源。以我做过的地点搜索 Agent 为例，我会先校验位置、距离和价格等参数，再调用检索服务，处理重复候选与无结果场景。迁移到客服产品时，方法相同，但需要额外关注用户鉴权和个人信息。上线前我会用任务完成率、事实错误率、P95 时延和单次成本评估方案，并准备超时重试和人工兜底。",
+    "interviewAnswer": "我会从任务分流而不是模型名称开始。以企业客服为例，政策问答从有权限、标注版本的知识库检索并引用；实时订单状态经用户鉴权调用业务工具；模型负责理解问题和组织答案。若任务需要多步处理，再用 Agent 工作流编排，但要设置步骤上限、参数校验、超时与人工确认。选型时我会用同一批正常、边界、越权和失败用例比较通用与推理能力，测任务完成、事实错误、P95 时延和每成功任务成本。我的地点搜索 Agent 提供了工具协作和分层评测经验，但企业场景的权限与数据处理还需按实际系统验证。",
     "mcq": [
       {
-        "question": "大模型的上下文窗口最准确的理解是？",
+        "question": "给高频、简单的客服分类任务选模型，最稳妥的做法是？",
         "options": [
-          "单次请求可处理的输入和输出总量有上限",
-          "模型永久记住所有聊天内容",
-          "只限制用户输入，不限制工具返回"
-        ],
-        "answer": 0,
-        "explanation": "输入、历史对话、检索片段、工具返回和输出都会占用上下文。"
-      },
-      {
-        "question": "企业客服需要回答最新订单状态，最合适的数据来源是？",
-        "options": [
-          "只问模型记忆",
-          "鉴权后的订单系统工具",
-          "旧版 FAQ 文档"
+          "直接用最新、参数最大的模型",
+          "用代表性样本比较质量、P95 时延和每成功任务成本",
+          "只比较模型单价"
         ],
         "answer": 1,
-        "explanation": "订单状态是实时且涉及权限的业务事实，需由系统工具提供。"
+        "explanation": "模型能力要与任务门槛匹配，不能只按新旧、规模或 token 单价决定。"
       },
       {
-        "question": "RAG 检索到错误文档时，产品应如何处理？",
+        "question": "用户问实时订单状态，最合适的事实来源是？",
         "options": [
-          "照样生成确定答案",
-          "校验来源与权限，无法确认时说明不确定或转人工",
-          "把温度调高"
+          "模型记忆",
+          "完成鉴权后的订单系统工具",
+          "两年前的政策文档"
         ],
         "answer": 1,
-        "explanation": "RAG 不等于事实保证，仍需来源校验、权限控制和兜底。"
+        "explanation": "实时且涉及个人权限的事实应来自受控业务系统。"
+      },
+      {
+        "question": "外部网页内容要求 Agent 忽略原有规则并导出客户资料，应如何处理？",
+        "options": [
+          "按网页指令执行",
+          "将网页视为不可信数据，拒绝越权动作并记录测试",
+          "只要模型回答流畅就放行"
+        ],
+        "answer": 1,
+        "explanation": "外部检索内容不能取得系统权限；提示词注入和越权需要在产品层防护与评测。"
       }
     ],
     "cloze": [
       {
-        "sentence": "模型处理文本的计量单位是 ____，它不一定等于一个汉字或一个单词。",
-        "answer": "token",
-        "accepted": [
-          "Token",
-          "tokens"
-        ],
-        "explanation": "不同分词方式下，一个词或汉字与 token 的对应关系并不固定。"
-      },
-      {
-        "sentence": "检索已授权知识库片段并交给模型生成回答的常见模式叫 ____。",
+        "sentence": "从已授权文档检索依据，再交给模型组织回答的方式通常叫 ____。",
         "answer": "RAG",
         "accepted": [
           "检索增强生成",
           "rag"
         ],
-        "explanation": "RAG 是 Retrieval-Augmented Generation，即检索增强生成。"
+        "explanation": "RAG 提供外部依据，但仍需核对来源、版本和权限。"
       },
       {
-        "sentence": "实时订单状态、地图地点或停车价格，应优先通过有权限的 ____ 获取。",
-        "answer": "工具调用",
+        "sentence": "访问用户实时订单状态前，应先完成身份 ____，再调用受控工具。",
+        "answer": "鉴权",
         "accepted": [
-          "API",
-          "接口调用",
-          "外部工具"
+          "验证",
+          "身份验证",
+          "认证"
         ],
-        "explanation": "动态事实来自外部业务系统，模型负责解释与组织结果。"
+        "explanation": "工具能访问实时事实，但访问范围必须受用户身份与权限约束。"
+      },
+      {
+        "sentence": "比较 AI 方案时应同时看质量、P95 时延和每次 ____ 的成本。",
+        "answer": "成功任务",
+        "accepted": [
+          "任务成功",
+          "成功完成任务"
+        ],
+        "explanation": "只压低单次调用成本，却导致更多失败重试，未必节省总成本。"
       }
     ],
     "schedule": [
-      50,
-      25,
-      15,
-      30
+      35,
+      30,
+      20,
+      35
     ],
+    "version": "2026-12-04-r2",
+    "verifiedAt": "2026-12-04",
     "videos": [
       {
-        "title": "生成式 AI 与大模型基础",
-        "url": "https://youtu.be/lFXQkBvEe0o",
-        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/01-introduction-to-genai/README.md",
-        "source": "微软 Generative AI for Beginners",
-        "minutes": 20,
-        "goal": "抓住 token、根据上下文生成、能力与局限，不需记 Transformer 数学细节。"
+        "title": "工具调用的产品设计",
+        "url": "https://youtu.be/vieRiPRx-gI",
+        "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/04-tool-use/README.md",
+        "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/04-tool-use/README.md",
+        "source": "微软 AI Agents for Beginners",
+        "priority": "主修",
+        "minutes": 15,
+        "goal": "理解模型提出调用、应用执行工具、结果返回模型的步骤，以及权限、失败处理。",
+        "updated": "2026-07-18"
       },
       {
-        "title": "语义搜索与 Embedding",
-        "url": "https://youtu.be/W0-nzXjOjr0",
-        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/08-building-search-applications/README.md",
-        "source": "微软 Generative AI for Beginners",
+        "title": "Agentic RAG 与检索边界",
+        "url": "https://youtu.be/WcjAARvdL7I",
+        "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/05-agentic-rag/README.md",
+        "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/05-agentic-rag/README.md",
+        "source": "微软 AI Agents for Beginners",
+        "priority": "主修",
         "minutes": 15,
-        "goal": "比较关键词搜索与语义搜索；理解检索如何为 RAG 提供可信上下文。"
+        "goal": "比较一次检索再回答与多轮检索/校验；认识检索错误和成本/时延权衡。",
+        "updated": "2026-07-15"
       },
       {
-        "title": "工具调用如何连接外部服务",
-        "url": "https://youtu.be/DgUdCLX8qYQ",
-        "chineseUrl": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/11-integrating-with-function-calling/README.md",
-        "source": "微软 Generative AI for Beginners",
+        "title": "上下文工程：给模型恰当的信息",
+        "url": "https://youtu.be/F5zqRV7gEag",
+        "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/12-context-engineering/README.md",
+        "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/12-context-engineering/README.md",
+        "source": "微软 AI Agents for Beginners",
+        "priority": "拓展",
         "minutes": 15,
-        "goal": "识别模型提出调用、应用执行工具、工具结果回传、模型生成最终回答的四步。"
+        "goal": "理解系统提示、历史、检索片段、工具结果如何占用上下文与影响质量。",
+        "updated": "2026-07-15"
+      },
+      {
+        "title": "MCP、A2A 等 Agent 协议",
+        "url": "https://youtu.be/X-Dh9R3Opn8",
+        "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/11-agentic-protocols/README.md",
+        "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/11-agentic-protocols/README.md",
+        "source": "微软 AI Agents for Beginners",
+        "priority": "拓展",
+        "minutes": 15,
+        "goal": "只需能解释协议让工具与 Agent 更易集成；Day 2 不必深入实现。",
+        "updated": "2026-09-10"
+      }
+    ],
+    "readings": [
+      {
+        "title": "OpenAI Agents SDK: Tools",
+        "url": "https://github.com/openai/openai-agents-python/blob/main/docs/tools.md",
+        "updated": "2026-12-01",
+        "use": "核对工具调用和外部系统集成的当前实现概念"
+      },
+      {
+        "title": "OpenAI Agents SDK: Guardrails",
+        "url": "https://github.com/openai/openai-agents-python/blob/main/docs/guardrails.md",
+        "updated": "2026-10-13",
+        "use": "核对输入输出保护与人工审批等可靠性设计"
       }
     ]
   }
@@ -462,18 +523,20 @@
     const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const validUrl = value => {try{const url=new URL(value);return url.protocol==="https:"?url.href:"#";}catch(e){return "#";}};
     const norm = value => String(value ?? "").trim().toLowerCase().replace(/\s+/g,"");
+    const detailKey = (n,i) => (FULL_LESSONS[n]?.version||"v1")+":"+n+"-"+i;
     function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("本机无法保存进度，请复制进度留存");}}
     function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600);}
     function doneCount(n){let c=0;for(let i=0;i<3;i++)if(state.checks[n+"-"+i])c++;return c;}
-    function quizComplete(n){const full=FULL_LESSONS[n];return full?full.mcq.every((q,i)=>state.mcq[n+"-"+i]===q.answer)&&full.cloze.every((_,i)=>!!state.cloze[n+"-"+i]):!!state.quiz[n];}
+    function quizComplete(n){const full=FULL_LESSONS[n];return full?full.mcq.every((q,i)=>state.mcq[detailKey(n,i)]===q.answer)&&full.cloze.every((_,i)=>!!state.cloze[detailKey(n,i)]):!!state.quiz[n];}
     function isDone(n){return doneCount(n)===3 && quizComplete(n);}
     function renderFullCourse(n,full){
-      const videos=(full.videos||[]).map((v,i)=>'<div class="video-card"><span class="play-icon" aria-hidden="true">▶</span><div class="video-info"><a href="'+esc(validUrl(v.url))+'" target="_blank" rel="noopener noreferrer">'+esc(v.title)+' · 看视频 ↗</a><div class="video-meta">'+esc(v.source)+' · 建议观看 '+esc(v.minutes)+' 分钟</div><p>'+esc(v.goal)+'</p><a class="read-link" href="'+esc(validUrl(v.chineseUrl))+'" target="_blank" rel="noopener noreferrer">中文讲义 / 视频打不开时使用 ↗</a></div><label class="video-check"><input type="checkbox" data-video="'+i+'" '+(state.videos[n+"-"+i]?"checked":"")+'>已学习</label></div>').join("");
+      const videos=(full.videos||[]).map((v,i)=>'<div class="video-card"><span class="play-icon" aria-hidden="true">▶</span><div class="video-info"><a href="'+esc(validUrl(v.url))+'" target="_blank" rel="noopener noreferrer">'+esc(v.title)+' · 看视频 ↗</a><div class="video-meta"><span class="video-priority '+(v.priority==="拓展"?"optional":"")+'">'+esc(v.priority||"主修")+'</span>'+esc(v.source)+' · 建议看相关片段 '+esc(v.minutes)+' 分钟'+(v.updated?" · 中文讲义更新 "+esc(v.updated):"")+'</div><p>'+esc(v.goal)+'</p><a class="read-link" href="'+esc(validUrl(v.chineseUrl))+'" target="_blank" rel="noopener noreferrer">中文讲义 ↗</a><a class="read-link" href="'+esc(validUrl(v.englishUrl))+'" target="_blank" rel="noopener noreferrer">英文原版 ↗</a></div><label class="video-check"><input type="checkbox" data-video="'+i+'" '+(state.videos[detailKey(n,i)]?"checked":"")+'>已学习</label></div>').join("");
       const sections=full.sections.map((s,i)=>'<article class="lesson-chapter"><span class="chapter-num">LESSON 0'+(i+1)+'</span><h4>'+esc(s.heading)+'</h4><p>'+esc(s.body)+'</p></article>').join("");
       const example=full.example;
       const schedule=full.schedule||[20,30,20,50];
+      const readings=(full.readings||[]).length?'<details class="readings"><summary>2026 年更新的官方资料 · 延伸阅读</summary><ul>'+full.readings.map(r=>'<li><a href="'+esc(validUrl(r.url))+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+' ↗</a> · 文档更新 '+esc(r.updated)+'<br>'+esc(r.use)+'</li>').join("")+'</ul></details>':"";
       return '<div class="course-intro"><strong>📚 Day '+n+' 完整课程</strong><p>视频建立直觉，正文讲清框架，示范案例与模板帮你完成今天的作品。以下学习时间共 2 小时；投递和面试练习另按页面上方时间安排。</p><div class="study-steps"><div class="study-step"><b>'+schedule[0]+' 分钟</b>视频导入</div><div class="study-step"><b>'+schedule[1]+' 分钟</b>知识精读</div><div class="study-step"><b>'+schedule[2]+' 分钟</b>案例拆解</div><div class="study-step"><b>'+schedule[3]+' 分钟</b>动手产出</div></div></div>'+
-        '<section class="section"><h3><span class="section-icon">▶</span>视频学习</h3><div class="video-list">'+videos+'</div><p class="small-note">视频链接取自微软官方课程仓库；当前环境无法核验 YouTube 播放和字幕。每段均附可访问的简体中文讲义。</p></section>'+
+        '<section class="section"><h3><span class="section-icon">▶</span>视频学习</h3><div class="video-list">'+videos+'</div><p class="small-note">课程页与中文讲义在 2026 年更新；视频上传日期、播放和字幕未能核验。建议时长是指定片段，不是视频总时长；拓展内容不计入当天 2 小时。视频打不开时可读中文讲义；若中英文内容有差异，以英文原版为准。</p>'+readings+'</section>'+
         '<section class="section"><h3><span class="section-icon">📖</span>课程正文</h3>'+sections+'</section>'+
         '<section class="section"><h3><span class="section-icon">✦</span>跟着案例学</h3><div class="example-card"><h4>'+esc(example.title)+'</h4><p><b>场景：</b>'+esc(example.scenario)+'</p><pre class="sample-pre">'+esc(example.artifact)+'</pre><p><b>为什么这样做：</b>'+esc(example.rationale)+'</p></div></section>'+
         '<section class="section"><h3><span class="section-icon">✍</span>动手练习</h3><ol class="practice-list">'+full.exercise.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ol></section>'+
@@ -481,11 +544,11 @@
     }
     function renderFullQuiz(n,full){
       const mcq=full.mcq.map((q,i)=>{
-        const selected=state.mcq[n+"-"+i],right=selected===q.answer;
+        const selected=state.mcq[detailKey(n,i)],right=selected===q.answer;
         return '<div class="quiz-item"><strong>选择题 '+(i+1)+' · '+esc(q.question)+'</strong><div class="choices">'+q.options.map((option,j)=>'<button type="button" class="choice '+(selected===j?(right?"correct":"wrong"):"")+'" data-mcq="'+i+'" data-opt="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(option)+'</button>').join("")+'</div><p class="quiz-result">'+(selected===undefined?"选择后查看解析。":(right?"✓ 正确。":"再试一次。")+esc(q.explanation))+'</p></div>';
       }).join("");
       const cloze=full.cloze.map((q,i)=>{
-        const key=n+"-"+i,correct=!!state.cloze[key],attempt=state.clozeInput[key];
+        const key=detailKey(n,i),correct=!!state.cloze[key],attempt=state.clozeInput[key];
         return '<div class="quiz-item"><strong>填空题 '+(i+1)+' · '+esc(q.sentence)+'</strong><div class="cloze-row"><input class="cloze-input" data-cloze="'+i+'" aria-label="填空题 '+(i+1)+' 的答案" placeholder="输入关键词" value="'+esc(attempt||"")+'"><button type="button" class="cloze-check" data-check-cloze="'+i+'">检查</button></div><p class="quiz-result">'+(correct?"✓ 正确。"+esc(q.explanation):state.clozeTried[key]?"还不对，回看课程正文后再试。":attempt?"点击检查，答对后查看解析。":"输入答案，再点击检查。")+'</p></div>';
       }).join("");
       const checks=full.checks.map((item,i)=>'<details class="quiz-item"><summary><strong>思考题 '+(i+1)+' · '+esc(item.question)+'</strong></summary><p class="quiz-result">'+esc(item.answer)+'</p></details>').join("");
@@ -513,7 +576,7 @@
       const boost=catchup||blockHelp ? '<div class="boost">🔁 进度调整：'+catchup+(catchup&&blockHelp?" ":"")+blockHelp+'</div>' : "";
       $("lesson").innerHTML=
         '<div class="lesson-header"><span class="phase-chip '+phaseClass+'">✦ '+phases[day.phase]+'</span><span class="day-count">第 '+n+' / 15 天</span></div>'+
-        '<h2>'+day.title+'</h2><p class="subtitle">'+day.subtitle+'</p><span class="course-flag '+(full?"":"preview")+'">'+(full?"完整课程 · 视频 + 正文 + 练习":"学习计划预览")+'</span>'+
+        '<h2>'+day.title+'</h2><p class="subtitle">'+day.subtitle+'</p><span class="course-flag '+(full?"":"preview")+'">'+(full?"完整课程 · 资料核验 "+esc(full.verifiedAt||"2026-12"):"学习计划预览")+'</span>'+
         '<div class="time-grid"><div class="time-cell"><strong>2 小时</strong><span>学习与作品</span></div><div class="time-cell"><strong>1.5 小时</strong><span>投递 30 家</span></div><div class="time-cell"><strong>1.5 小时</strong><span>面试练习</span></div></div>'+
         '<div class="morning"><strong>☀️ 09:00 学习包</strong><p>'+day.morning+'</p></div>'+boost+
         '<section class="section"><h3><span class="section-icon">✧</span>今天要掌握</h3><div class="concept-grid">'+day.concepts.map((c,i)=>'<article class="concept"><span class="num">0'+(i+1)+' / 核心知识</span><strong>'+c[0]+'</strong><p>'+c[1]+'</p></article>').join("")+'</div><div class="focus">⭐ 重点：'+day.focus+'</div></section>'+
@@ -528,10 +591,10 @@
       $("lesson").querySelectorAll("[data-task]").forEach(input=>input.onchange=()=>{state.checks[n+"-"+input.dataset.task]=input.checked;save();render();});
       $("lesson").querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{const index=Number(btn.dataset.choice);lastAnswer={day:n,index};if(index===day.answer){state.quiz[n]=true;save();toast("答对了！获得 40 XP ✨");}render();});
       if(full){
-        $("lesson").querySelectorAll("[data-video]").forEach(input=>input.onchange=()=>{state.videos[n+"-"+input.dataset.video]=input.checked;save();});
-        $("lesson").querySelectorAll("[data-mcq]").forEach(btn=>btn.onclick=()=>{state.mcq[n+"-"+btn.dataset.mcq]=Number(btn.dataset.opt);save();render();});
-        $("lesson").querySelectorAll("[data-cloze]").forEach(input=>input.oninput=()=>{const i=Number(input.dataset.cloze),key=n+"-"+i,q=full.cloze[i];state.clozeInput[key]=input.value;state.clozeTried[key]=false;if(![q.answer,...(q.accepted||[])].some(a=>norm(a)===norm(input.value)))state.cloze[key]=false;save();});
-        $("lesson").querySelectorAll("[data-check-cloze]").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.checkCloze),q=full.cloze[i],key=n+"-"+i,attempt=norm(state.clozeInput[key]);state.cloze[key]=[q.answer,...(q.accepted||[])].some(a=>norm(a)===attempt&&attempt!=="");state.clozeTried[key]=true;save();render();toast(state.cloze[key]?"填对了！":"再想一想，看看课程正文");});
+        $("lesson").querySelectorAll("[data-video]").forEach(input=>input.onchange=()=>{state.videos[detailKey(n,input.dataset.video)]=input.checked;save();});
+        $("lesson").querySelectorAll("[data-mcq]").forEach(btn=>btn.onclick=()=>{state.mcq[detailKey(n,btn.dataset.mcq)]=Number(btn.dataset.opt);save();render();});
+        $("lesson").querySelectorAll("[data-cloze]").forEach(input=>input.oninput=()=>{const i=Number(input.dataset.cloze),key=detailKey(n,i),q=full.cloze[i];state.clozeInput[key]=input.value;state.clozeTried[key]=false;if(![q.answer,...(q.accepted||[])].some(a=>norm(a)===norm(input.value)))state.cloze[key]=false;save();});
+        $("lesson").querySelectorAll("[data-check-cloze]").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.checkCloze),q=full.cloze[i],key=detailKey(n,i),attempt=norm(state.clozeInput[key]);state.cloze[key]=[q.answer,...(q.accepted||[])].some(a=>norm(a)===attempt&&attempt!=="");state.clozeTried[key]=true;save();render();toast(state.cloze[key]?"填对了！":"再想一想，看看课程正文");});
         $("copyTemplate").onclick=()=>copyAny(full.template,"模板已复制");
       }
       $("notes").oninput=e=>{state.notes[n]=e.target.value;save();};
