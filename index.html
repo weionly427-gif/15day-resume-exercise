@@ -70,7 +70,14 @@
     .study-step{background:#fff;border:1px solid #deecd7;border-radius:10px;padding:10px 6px;text-align:center;font-size:11px;font-weight:800;color:#4c7941}
     .study-step b{display:block;font-size:14px}
     .video-list{display:grid;gap:10px}
-    .video-card{display:flex;align-items:flex-start;gap:11px;border:1px solid #dde8f5;background:#f7faff;padding:13px;border-radius:15px}
+    .video-card{border:1px solid #dde8f5;background:#f7faff;padding:13px;border-radius:15px}
+    .video-head{display:flex;align-items:flex-start;gap:11px}
+    .video-study{margin-top:12px;padding-top:11px;border-top:1px solid #dde8f5}
+    .video-study details{font-size:12px;color:#4d617b}.video-study summary{cursor:pointer;font-weight:900;color:#345f92}
+    .video-study ul{margin:8px 0 11px;padding-left:19px;line-height:1.7}.video-study li{margin:4px 0}
+    .video-study label{display:block;margin:11px 0 5px;font-size:12px;font-weight:900;color:#45658b}
+    .video-study textarea{min-height:88px;background:#fff}
+    .video-player{display:block;width:100%;margin:10px 0;aspect-ratio:16/9;background:#17283e;border-radius:11px}
     .play-icon{flex:none;display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#deebff;color:#3868b5;font-size:16px}
     .video-info{min-width:0;flex:1}.video-info a{color:#285eae;font-weight:900;font-size:13px;text-decoration:none}.video-info a:hover{text-decoration:underline}
     .video-info .read-link{display:inline-block;margin:6px 10px 0 0;font-size:11px;color:#4a7d31}
@@ -143,6 +150,7 @@
     footer{text-align:center;color:#9ba5ae;font-size:11px;margin:27px 0 0}
     @media(max-width:1120px){.layout{grid-template-columns:210px minmax(0,1fr)}.side-panel{position:static;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.side-top,.ring,.progress-caption{grid-column:1}.stat-pair,.side-heading,.strength,.side-tip,.copy-btn{grid-column:2}.ring{margin:6px auto}.side-heading{margin-top:4px}}
     @media(max-width:720px){.shell{padding:0 13px 30px}.topbar{height:64px}.brand{font-size:15px}.brand-mark{width:32px;height:32px;font-size:19px}.top-actions .pill{display:none}.hero{padding:25px 21px;min-height:190px;margin-bottom:21px;border-radius:23px}.hero-art{font-size:72px;right:1%;bottom:-8px;opacity:.45}.hero p:last-of-type{padding-right:20px;font-size:12px}.hero-badges{gap:5px;margin-top:16px}.hero-badges span{font-size:10px}.layout{display:block}.path-panel{position:static;max-height:none;margin-bottom:15px;padding:14px 11px}.path-panel .panel-title{margin-bottom:7px}.phase-label{display:none}.day-list{flex-direction:row;overflow-x:auto;padding:4px 2px 9px;scroll-snap-type:x mandatory}.day-link{min-width:88px;display:flex;flex-direction:column;gap:5px;padding:7px 3px;text-align:center;scroll-snap-align:start;font-size:10px}.day-dot{width:32px;height:32px}.lesson{padding:21px 17px;margin-bottom:15px}.time-grid{gap:5px}.time-cell{padding:10px 4px}.time-cell strong{font-size:12px}.time-cell span{font-size:10px}.concept-grid{grid-template-columns:1fr}.study-steps{grid-template-columns:repeat(2,1fr)}.video-card{display:grid;grid-template-columns:35px minmax(0,1fr)}.video-info{grid-column:2}.video-check{grid-column:2;margin-left:0}.feedback-row{grid-template-columns:1fr}.side-panel{display:block;padding:18px}.ring{margin:13px auto}.side-heading{margin-top:18px}}
+    @media(max-width:720px){.video-card{display:block}.video-head{display:grid;grid-template-columns:35px minmax(0,1fr)}.video-head .video-info,.video-head .video-check{grid-column:2}.video-study textarea{min-height:110px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
     @media print{body{background:#fff}.shell{max-width:none;padding:0}.topbar,.hero,.path-panel,.side-panel,.lesson-nav,.copy-btn,.toast{display:none!important}.layout{display:block}.lesson{border:0;box-shadow:none;padding:0}.task,.concept,.quiz,.interview,.output{break-inside:avoid}}
   </style>
@@ -305,24 +313,28 @@
     "videos": [
       {
         "title": "AI Agent 的定义与适用场景",
-        "url": "https://youtu.be/3zgm60bXmQk",
+        "url": "./videos/day1-1.mp4",
         "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/01-intro-to-ai-agents/README.md",
         "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/01-intro-to-ai-agents/README.md",
         "source": "微软 AI Agents for Beginners",
         "priority": "主修",
-        "minutes": 15,
+        "minutes": 1,
         "goal": "用通用 AI 产品视角回答：何时需要 Agent，何时普通问答或固定流程更合适。",
+        "summary": ["Agent 是模型、工具、记忆或知识与执行逻辑的组合，目标是完成任务，而不只是生成回答。", "任务路径不固定、需要多步调用工具时更适合 Agent；单次问答或稳定规则流程先用更简单的方案。", "产品设计先说清用户任务、可调用的工具和停止条件，再决定需要多少自主性。"],
+        "notePrompt": "记下一个适合 Agent 的 AI 产品场景，以及为什么普通问答不够。",
         "updated": "2026-07-15"
       },
       {
         "title": "AI Agent 上线后的评测与运营",
-        "url": "https://youtu.be/l4TP6IyJxmQ",
+        "url": "./videos/day1-2.mp4",
         "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/10-ai-agents-production/README.md",
         "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/10-ai-agents-production/README.md",
         "source": "微软 AI Agents for Beginners",
         "priority": "主修",
-        "minutes": 15,
+        "minutes": 1,
         "goal": "记录任务成功率、时延、成本、错误与用户反馈；把项目经历变成 AI 产品经理岗位证据。",
+        "summary": ["用 trace 记录一次完整任务，用 span 定位检索、模型与工具等具体步骤的错误。", "上线前用分层样本做离线评测，上线后再结合真实请求、用户反馈和日志监控。", "把任务完成率、错误类型、时延与成本放在同一张质量表中，发现变化后按原因回归验证。"],
+        "notePrompt": "写下你做过的 Agent 评测指标、样本范围，以及一个尚缺的上线指标。",
         "updated": "2026-10-21"
       }
     ],
@@ -453,46 +465,54 @@
     "videos": [
       {
         "title": "工具调用的产品设计",
-        "url": "https://youtu.be/vieRiPRx-gI",
+        "url": "./videos/day2-1.mp4",
         "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/04-tool-use/README.md",
         "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/04-tool-use/README.md",
         "source": "微软 AI Agents for Beginners",
         "priority": "主修",
-        "minutes": 15,
+        "minutes": 1,
         "goal": "理解模型提出调用、应用执行工具、结果返回模型的步骤，以及权限、失败处理。",
+        "summary": ["工具调用要有清晰的名称、用途、参数和返回结构，模型才能提出可执行的调用请求。", "实际调用由应用执行；参数校验、用户鉴权、超时和错误处理不能交给模型自由决定。", "产品经理要画出正常路径与工具失败路径，并规定何时重试、追问或交给人工。"],
+        "notePrompt": "用“查询订单状态”写出一次工具调用的输入、鉴权和失败兜底。",
         "updated": "2026-07-18"
       },
       {
         "title": "Agentic RAG 与检索边界",
-        "url": "https://youtu.be/WcjAARvdL7I",
+        "url": "./videos/day2-2.mp4",
         "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/05-agentic-rag/README.md",
         "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/05-agentic-rag/README.md",
         "source": "微软 AI Agents for Beginners",
         "priority": "主修",
-        "minutes": 15,
+        "minutes": 1,
         "goal": "比较一次检索再回答与多轮检索/校验；认识检索错误和成本/时延权衡。",
+        "summary": ["RAG 用外部资料补足模型当前缺少的事实；Agentic RAG 会根据结果继续检索、改写查询或核对证据。", "多轮检索适合复杂、模糊且重视正确性的任务，但会增加调用次数、成本和响应时间。", "需要限制循环次数，记录来源与版本；资料仍不足时要承认不确定并提供人工兜底。"],
+        "notePrompt": "写一个客服知识问题：何时一次检索就够，何时需要再次检索？",
         "updated": "2026-07-15"
       },
       {
         "title": "上下文工程：给模型恰当的信息",
-        "url": "https://youtu.be/F5zqRV7gEag",
+        "url": "./videos/day2-3.mp4",
         "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/12-context-engineering/README.md",
         "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/12-context-engineering/README.md",
         "source": "微软 AI Agents for Beginners",
         "priority": "拓展",
-        "minutes": 15,
+        "minutes": 1,
         "goal": "理解系统提示、历史、检索片段、工具结果如何占用上下文与影响质量。",
+        "summary": ["上下文包括系统指令、对话历史、检索材料、工具结果等，关键是选取与当前任务有关的内容。", "过多、过期或不可信的内容可能干扰答案；可用筛选、压缩和隔离控制上下文。", "记录哪些资料被选入或排除，同时避免在日志中暴露敏感原文。"],
+        "notePrompt": "列出客服助手回答退款问题时必须保留的三类上下文。",
         "updated": "2026-07-15"
       },
       {
         "title": "MCP、A2A 等 Agent 协议",
-        "url": "https://youtu.be/X-Dh9R3Opn8",
+        "url": "./videos/day2-4.mp4",
         "chineseUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/11-agentic-protocols/README.md",
         "englishUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/11-agentic-protocols/README.md",
         "source": "微软 AI Agents for Beginners",
         "priority": "拓展",
-        "minutes": 15,
+        "minutes": 1,
         "goal": "只需能解释协议让工具与 Agent 更易集成；Day 2 不必深入实现。",
+        "summary": ["MCP 让应用以较统一的方式发现并使用外部工具和数据。", "A2A 面向 Agent 之间的任务协作；两者解决的集成对象不同。", "产品经理仍要明确权限、可执行动作、失败边界和用户确认，协议不会自动保证结果可靠。"],
+        "notePrompt": "用一句话区分 MCP 和 A2A，再写一个需要人工确认的动作。",
         "updated": "2026-09-10"
       }
     ],
@@ -513,8 +533,9 @@
   }
 };
     const KEY = "ai-pm-15day-progress-v1";
-    let state = {checks:{},quiz:{},mcq:{},cloze:{},clozeInput:{},clozeTried:{},videos:{},notes:{},blockers:{},active:1};
+    let state = {checks:{},quiz:{},mcq:{},cloze:{},clozeInput:{},clozeTried:{},videos:{},videoNotes:{},notes:{},blockers:{},active:1};
     try { const stored = JSON.parse(localStorage.getItem(KEY)); if(stored && typeof stored === "object") state = {...state,...stored}; } catch(e) {}
+    if(!state.videoNotes || typeof state.videoNotes!=="object") state.videoNotes={};
     if(!Number.isInteger(state.active) || state.active < 1 || state.active > 15) state.active = 1;
     let lastAnswer = null;
     const phases = ["基础认知","产品实战","作品集与面试"];
@@ -530,13 +551,16 @@
     function quizComplete(n){const full=FULL_LESSONS[n];return full?full.mcq.every((q,i)=>state.mcq[detailKey(n,i)]===q.answer)&&full.cloze.every((_,i)=>!!state.cloze[detailKey(n,i)]):!!state.quiz[n];}
     function isDone(n){return doneCount(n)===3 && quizComplete(n);}
     function renderFullCourse(n,full){
-      const videos=(full.videos||[]).map((v,i)=>'<div class="video-card"><span class="play-icon" aria-hidden="true">▶</span><div class="video-info"><a href="'+esc(validUrl(v.url))+'" target="_blank" rel="noopener noreferrer">'+esc(v.title)+' · 看视频 ↗</a><div class="video-meta"><span class="video-priority '+(v.priority==="拓展"?"optional":"")+'">'+esc(v.priority||"主修")+'</span>'+esc(v.source)+' · 建议看相关片段 '+esc(v.minutes)+' 分钟'+(v.updated?" · 中文讲义更新 "+esc(v.updated):"")+'</div><p>'+esc(v.goal)+'</p><a class="read-link" href="'+esc(validUrl(v.chineseUrl))+'" target="_blank" rel="noopener noreferrer">中文讲义 ↗</a><a class="read-link" href="'+esc(validUrl(v.englishUrl))+'" target="_blank" rel="noopener noreferrer">英文原版 ↗</a></div><label class="video-check"><input type="checkbox" data-video="'+i+'" '+(state.videos[detailKey(n,i)]?"checked":"")+'>已学习</label></div>').join("");
+      const videos=(full.videos||[]).map((v,i)=>{
+        const videoSrc=/^\.\/videos\/day[12]-[1-4]\.mp4$/.test(v.url)?v.url:"#";
+        return '<div class="video-card"><div class="video-head"><span class="play-icon" aria-hidden="true">▶</span><div class="video-info"><strong>'+esc(v.title)+' · 中文视频</strong><div class="video-meta"><span class="video-priority '+(v.priority==="拓展"?"optional":"")+'">'+esc(v.priority||"主修")+'</span>本站制作 · 2026-12-04 · 约 '+esc(v.minutes)+' 分钟'+(v.updated?" · 配套中文讲义更新 "+esc(v.updated):"")+'</div><p>'+esc(v.goal)+'</p><a class="read-link" href="'+esc(validUrl(v.chineseUrl))+'" target="_blank" rel="noopener noreferrer">查看中文讲义 ↗</a><a class="read-link" href="'+esc(videoSrc)+'" target="_blank" rel="noopener noreferrer">单独打开视频 ↗</a></div><label class="video-check"><input type="checkbox" data-video="'+i+'" '+(state.videos[detailKey(n,i)]?"checked":"")+'>已学习</label></div></div><div class="video-study"><video class="video-player" data-local-video="'+i+'" src="'+esc(videoSrc)+'" controls playsinline preload="metadata" aria-label="'+esc(v.title)+' 中文视频"></video><details><summary>本视频要点 · 依据配套中文讲义编写</summary><ul>'+v.summary.map(point=>'<li>'+esc(point)+'</li>').join("")+'</ul></details><label for="video-note-'+n+'-'+i+'">✍ 这段视频的笔记</label><textarea id="video-note-'+n+'-'+i+'" data-video-note="'+i+'" placeholder="'+esc(v.notePrompt)+'"></textarea><p class="small-note">视频有中文字幕；如果设备支持中文语音，播放时会尝试朗读。笔记随写随存，账号同步需先配置云端。</p></div></div>';
+      }).join("");
       const sections=full.sections.map((s,i)=>'<article class="lesson-chapter"><span class="chapter-num">LESSON 0'+(i+1)+'</span><h4>'+esc(s.heading)+'</h4><p>'+esc(s.body)+'</p></article>').join("");
       const example=full.example;
       const schedule=full.schedule||[20,30,20,50];
       const readings=(full.readings||[]).length?'<details class="readings"><summary>2026 年更新的官方资料 · 延伸阅读</summary><ul>'+full.readings.map(r=>'<li><a href="'+esc(validUrl(r.url))+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+' ↗</a> · 文档更新 '+esc(r.updated)+'<br>'+esc(r.use)+'</li>').join("")+'</ul></details>':"";
       return '<div class="course-intro"><strong>📚 Day '+n+' 完整课程</strong><p>视频建立直觉，正文讲清框架，示范案例与模板帮你完成今天的作品。以下学习时间共 2 小时；投递和面试练习另按页面上方时间安排。</p><div class="study-steps"><div class="study-step"><b>'+schedule[0]+' 分钟</b>视频导入</div><div class="study-step"><b>'+schedule[1]+' 分钟</b>知识精读</div><div class="study-step"><b>'+schedule[2]+' 分钟</b>案例拆解</div><div class="study-step"><b>'+schedule[3]+' 分钟</b>动手产出</div></div></div>'+
-        '<section class="section"><h3><span class="section-icon">▶</span>视频学习</h3><div class="video-list">'+videos+'</div><p class="small-note">课程页与中文讲义在 2026 年更新；视频上传日期、播放和字幕未能核验。建议时长是指定片段，不是视频总时长；拓展内容不计入当天 2 小时。视频打不开时可读中文讲义；若中英文内容有差异，以英文原版为准。</p>'+readings+'</section>'+
+        '<section class="section"><h3><span class="section-icon">▶</span>中文视频学习</h3><div class="video-list">'+videos+'</div><p class="small-note">六段中文图文微课于 2026-12-04 制作，依据 2026 年 7—10 月更新的配套中文讲义；不是第三方视频翻译。视频约 1 分钟，建议暂停做笔记与案例练习；拓展内容不计入当天 2 小时。</p>'+readings+'</section>'+
         '<section class="section"><h3><span class="section-icon">📖</span>课程正文</h3>'+sections+'</section>'+
         '<section class="section"><h3><span class="section-icon">✦</span>跟着案例学</h3><div class="example-card"><h4>'+esc(example.title)+'</h4><p><b>场景：</b>'+esc(example.scenario)+'</p><pre class="sample-pre">'+esc(example.artifact)+'</pre><p><b>为什么这样做：</b>'+esc(example.rationale)+'</p></div></section>'+
         '<section class="section"><h3><span class="section-icon">✍</span>动手练习</h3><ol class="practice-list">'+full.exercise.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ol></section>'+
@@ -588,10 +612,27 @@
         '<section class="section"><h3><span class="section-icon">📝</span>学习复盘</h3><div class="feedback-row"><textarea id="notes" aria-label="记录今日完成情况和面试反馈" placeholder="写下完成情况、错题、面试反馈……"></textarea><div><select id="blocker" aria-label="选择今日卡点"><option value="">今天的主要卡点</option><option value="tech">技术理解</option><option value="portfolio">作品集制作</option><option value="interview">面试表达</option><option value="apply">投递效率</option></select><p class="small-note">明天打开页面时显示对应补强提示。复制进度发到对话中，可继续个性化更新内容。</p></div></div></section>'+
         '<div class="lesson-nav"><button type="button" id="prevBtn" class="nav-btn" '+(n===1?"disabled":"")+'>← 上一天</button><button type="button" id="nextBtn" class="nav-btn primary" '+(n===15?"disabled":"")+'>下一天 →</button></div>';
       $("notes").value=state.notes[n]||"";$("blocker").value=state.blockers[n]||"";
+      $("lesson").querySelectorAll("[data-video-note]").forEach(input=>{input.value=state.videoNotes?.[detailKey(n,input.dataset.videoNote)]||"";input.oninput=()=>{state.videoNotes[detailKey(n,input.dataset.videoNote)]=input.value;save();};});
       $("lesson").querySelectorAll("[data-task]").forEach(input=>input.onchange=()=>{state.checks[n+"-"+input.dataset.task]=input.checked;save();render();});
       $("lesson").querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{const index=Number(btn.dataset.choice);lastAnswer={day:n,index};if(index===day.answer){state.quiz[n]=true;save();toast("答对了！获得 40 XP ✨");}render();});
       if(full){
         $("lesson").querySelectorAll("[data-video]").forEach(input=>input.onchange=()=>{state.videos[detailKey(n,input.dataset.video)]=input.checked;save();});
+        $("lesson").querySelectorAll("[data-local-video]").forEach(video=>{
+          const item=full.videos[Number(video.dataset.localVideo)];
+          const lines=[item.title+"。"+item.goal,...item.summary,item.notePrompt];
+          let spoken=-1;
+          video.ontimeupdate=()=>{
+            const slide=Math.min(lines.length-1,Math.floor(video.currentTime/12));
+            if(video.paused||slide===spoken||!("speechSynthesis" in window))return;
+            spoken=slide;
+            speechSynthesis.cancel();
+            const utterance=new SpeechSynthesisUtterance(lines[slide]);
+            utterance.lang="zh-CN";
+            utterance.rate=1.05;
+            speechSynthesis.speak(utterance);
+          };
+          video.onpause=video.onended=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();spoken=-1;};
+        });
         $("lesson").querySelectorAll("[data-mcq]").forEach(btn=>btn.onclick=()=>{state.mcq[detailKey(n,btn.dataset.mcq)]=Number(btn.dataset.opt);save();render();});
         $("lesson").querySelectorAll("[data-cloze]").forEach(input=>input.oninput=()=>{const i=Number(input.dataset.cloze),key=detailKey(n,i),q=full.cloze[i];state.clozeInput[key]=input.value;state.clozeTried[key]=false;if(![q.answer,...(q.accepted||[])].some(a=>norm(a)===norm(input.value)))state.cloze[key]=false;save();});
         $("lesson").querySelectorAll("[data-check-cloze]").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.checkCloze),q=full.cloze[i],key=detailKey(n,i),attempt=norm(state.clozeInput[key]);state.cloze[key]=[q.answer,...(q.accepted||[])].some(a=>norm(a)===attempt&&attempt!=="");state.clozeTried[key]=true;save();render();toast(state.cloze[key]?"填对了！":"再想一想，看看课程正文");});
